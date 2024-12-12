@@ -7,13 +7,13 @@ We welcome contributions from the community! Whether you're adding new utilities
 # Install Schema z
 Schema z can be installed using the PowerShell script in this repository. Please note that it only supports **PowerShell Core Edition** which can be downloaded from: https://github.com/PowerShell/PowerShell
 
-Installation Command
+**Installation Command**
 
 Use install.ps1 to install Schema z:
 
 install.ps1 SQLServerName DatabaseName UserName Password
 
-Examples
+**Examples**
 
 1. install.ps1 myServer MyDatabase User1 Password1
 
@@ -21,7 +21,7 @@ For windows authentication
 
 2. install.ps1 myServer MyDatabase
 
-Option parameter
+**Option parameter**
 
 * -PerformTest
 Add -PerformTest parameter to run test after installation.
