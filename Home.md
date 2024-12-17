@@ -11,9 +11,9 @@ Schema z can be installed using the PowerShell script in this repository. Please
 
 Use install.ps1 to install Schema z:
 
-<pre><code>install.ps1 SQLServerName DatabaseName UserName Password</code></pre>
-
-
+``` ps
+install.ps1 SQLServerName DatabaseName UserName Password
+```
 
 **Examples**
 
@@ -26,13 +26,16 @@ For windows authentication
 **Option parameter**
 
 * -PerformTest
+
 Add -PerformTest parameter to run test after installation.
 
 For example
-
+``` ps
 install.ps1 myServer MyDatabase -PerformTest
-
+```
 # Uninstall Schema z
 A SQL procedure can be called to uninstall Schema z.
 
-<pre><code>exec z.usp_RemoveSchemaZ @Confirm = 1</code></pre>
+``` sql
+exec z.usp_RemoveSchemaZ @Confirm = 1
+```
