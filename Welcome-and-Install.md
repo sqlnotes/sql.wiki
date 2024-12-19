@@ -37,3 +37,6 @@ A SQL procedure can be called to uninstall Schema z.
 ``` sql
 exec z.usp_RemoveSchemaZ @Confirm = 1
 ```
+
+# Installation Framework
+Unlike other SQL Server deployment tools, the deployment Powershell script for Schema z iterates all the sql files under different sub-folders.
