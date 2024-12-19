@@ -21,7 +21,7 @@ Use install.ps1 with Windows Authentication  to install Schema z:
 ``` ps
 install.ps1 myServer MyDatabase
 ```
-**Option parameter**
+**Optional Parameter**
 
 * -PerformTest
 
@@ -31,6 +31,7 @@ Add -PerformTest parameter to run test after installation.
 install.ps1 myServer MyDatabase -PerformTest
 ```
 
+
 # Uninstall Schema z
 A SQL procedure can be called to uninstall Schema z.
 
@@ -39,4 +40,15 @@ exec z.usp_RemoveSchemaZ @Confirm = 1
 ```
 
 # Installation Framework
-Unlike other SQL Server deployment tools, the deployment Powershell script for Schema z iterates all the sql files under different sub-folders.
+The deployment script is developed using Powershell Core. Unlike other SQL Server deployment tools, it operates in a straightforward manner by iterating all the sql files in all sub-folders and executing them in a specific sequence. The scripts within the same folder are executed in alphabetical order. If sub-folders exist, the scripts in the sub-folders are executed first, followed by those in the parent folder. Currently, the script only supports executing SQL files, but future enhancements may include the ability to run PowerShell scripts. Below is the workflow of installation script.
+
+1. SQL script **Install.sql** is executed on the database specified on target server. If database does not exists, it will be created. This script creates tables for versioning and installation related information.
+2. SQL scripts located in the **PreScripts** folder will be executed. This folder is intended to contain  the scripts that verify server or database configurations or database level or perform tasks that must be executed for every deployment.
+3. The **Objects** folder contains scripts for creating objects. 
+4. Nexe, the deployment process executes scripts located in the version folders. There may be one or multiple verison folders, named in a format such as **xxx.xx.xx.xx**(Major.Minor.Build.Revision). Any folder name that can be implicitly converted to the System.Version class in the .NET framwork is treated as a version folder. NOt all version folders are deployed. For an initial deployment, scripts are executed sequentially from the lowest to highest version. If the database is already at a specific version, scripts for the earlier versions are skipped, and only those for the current version and later are deployed.
+5. The **SQLModules** folder contains the scripts for objects such as procedures, functions, triggers, views, where each object is represented as an individual script. The execution order of these objects and their dependencies is  determined by the arrangement of the sub-folder.
+6. Folder **PostScripts**, similar to **PreScripts**, is executed for every deployment. However, these scripts are executed at the end of the deployment process.
+7. Folder **Tests** contains all the test scipts. By defualt, they will not be executed. However, if the swith parameter **-PerformTest** is enabled, the scripts in this folder will be executed.
+
+
+There is an another optinal parameter **-EnableHashChecking**, when enabled, it ensures that a script is not executed multiple times if it has already been deployed. For example, the procedure xyz was deployed in version 3.0. Current version is 8.0. However, this procedure has not changed. It will not be re-deployed with this switch . This parameter is typically designed to reduce number of scripts sent to the server -- if a script has already been deployed, it will not be deployed again. It can be useful particularly when there are a large number of files or a slow network connection to the server.
