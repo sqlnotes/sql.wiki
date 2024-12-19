@@ -11,3 +11,32 @@ The deployment script is developed using Powershell Core. Unlike other SQL Serve
 
 
 There is an another optinal parameter **-EnableHashChecking**, when enabled, it ensures that a script is not executed multiple times if it has already been deployed. For example, the procedure xyz was deployed in version 3.0. Current version is 8.0. However, this procedure has not changed. It will not be re-deployed with this switch . This parameter is typically designed to reduce number of scripts sent to the server -- if a script has already been deployed, it will not be deployed again. It can be useful particularly when there are a large number of files or a slow network connection to the server.
+
+# Tables
+
+1. **System Table**: This table stores the name of the system and current version. For Schema z, there will only be one record with the name "System". YOu can customize the deployment script to use this table for tracking the verison of each sub-systems.
+2. **SystemScriptHash**: This table stores the MD5 hash values for the content of every file except the scripts in the **PreScripts** and **PostScript** folders. If two files have the same hash value, they are considered identical, even if they are located in different folders. When the **-EnableHashChecking** switch is enabled, identical files will not be redeployed - only one is deployed. When SQL files are removed from the deployment folder, their corresponding hashes are also removed by the deployment script.
+3. **SystemUpdateBatch**: Each execution of the deployment script generates a record in this table, containing information such as deployment start and end dates.
+4. **SystemUPdateBatchLog**: This table contains detailed information about each deployment, including the file content, execution start and end dates, and any error messages encountered.
+
+# Script Execution
+
+Before running each script, following query is executed. 
+
+``` sql
+set textsize 2147483647
+set ansi_nulls, ansi_padding, ansi_warnings, arithabort, quoted_identifier, ansi_null_dflt_on, concat_null_yields_null on
+set transaction isolation level read committed
+set context_info 0x73716C6E6F7465732E696E666F
+if @@trancount > 0 
+    raiserror('There are open transaction before file execution', 16, 1)
+go
+```
+
+After completion of each script, following query will be executed.
+
+``` sql
+if @@trancount > 0 
+    raiserror('There are open transaction after file execution', 16, 1)
+go
+```
