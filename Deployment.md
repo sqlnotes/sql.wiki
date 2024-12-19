@@ -1,3 +1,38 @@
+# Install Schema z
+Schema z can be installed using the PowerShell script in this repository. Please note that it only supports **PowerShell Core Edition** which can be downloaded from: https://github.com/PowerShell/PowerShell
+
+The installation program deploys code to the database specified in the parameter. If the database does not exist, a new one with specified name will be created.
+
+**Installation Command**
+
+Use install.ps1 with SQL Authentication  to install Schema z:
+
+``` ps
+install.ps1 SQLServerName DatabaseName UserName Password
+```
+
+Use install.ps1 with Windows Authentication  to install Schema z:
+``` ps
+install.ps1 myServer MyDatabase
+```
+**Optional Parameter**
+
+* -PerformTest
+
+Add -PerformTest parameter to run test after installation.
+
+``` ps
+install.ps1 myServer MyDatabase -PerformTest
+```
+
+
+# Uninstall Schema z
+A SQL procedure can be called to uninstall Schema z.
+
+``` sql
+exec z.usp_RemoveSchemaZ @Confirm = 1
+```
+
 # How It Works
 The deployment script is developed using Powershell Core. Unlike other SQL Server deployment tools, it operates in a straightforward manner by iterating all the sql files in all sub-folders and executing them in a specific sequence. The scripts within the same folder are executed in alphabetical order. If sub-folders exist, the scripts in the sub-folders are executed first, followed by those in the parent folder. Currently, the script only supports executing SQL files, but future enhancements may include the ability to run PowerShell scripts. Below is the workflow of installation script.
 
@@ -33,7 +68,7 @@ if @@trancount > 0
 go
 ```
 
-After completion of each script, following query will be executed.
+After the completion of each script, following query will be executed.
 
 ``` sql
 if @@trancount > 0 
