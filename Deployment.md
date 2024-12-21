@@ -75,3 +75,5 @@ if @@trancount > 0
     raiserror('There are open transaction after file execution', 16, 1)
 go
 ```
+
+A script may be deployed multiple times. For this program to function correctly, developers must ensure the script is idempotent, meaning it can be executed repeatedly without causing unintended side effects. For instance, if the script modifies data, subsequent executions should not alter the data again after the initial run. Similarly, if the script creates a table, re-executing it should not attempt to create the same table again, avoiding errors.
