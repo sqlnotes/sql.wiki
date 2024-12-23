@@ -8,6 +8,7 @@ This function generates queries to create logins based on existing logins. For S
 **Arguments**
 
 ***@SourceLogin*** *nvarchar(128)* = null, specify the name of the source login, when set to NULL, all the logins will be generated
+
 ***@TargetLogin*** *nvarchar(128)* = null, specify the name of the target login, when set to nULL, soure login name will be used
 
 **Example**
@@ -22,6 +23,7 @@ This function generates queries to grant permission to a login based on the perm
 **Arguments**
 
 ***@SourceLogin*** *nvarchar(128)*, specify the name of the source login.
+
 ***@TargetLogin*** *nvarchar(128)*, specify the name of the target login, when sent to NULL, source login name will be used.
 
 **Example**
@@ -88,6 +90,7 @@ This function generates queries to grant permission to an user based on the perm
 **Arguments**
 
 ***@SourceLogin*** *nvarchar(128)*, specify the name of the source user.
+
 ***@TargetLogin*** *nvarchar(128)*, specify the name of the target user, when sent to NULL, source user name will be used.
 
 ``` sql
@@ -101,7 +104,9 @@ select * from z.fn_BuildQueryCopyUserPermission('dbo', 'NewUser')
 This procedure acqires a counting semaphore on a specific lock resource.
 
 ***@Resource*** *nvarchar(200)*, Name of the semaphore.
+
 ***@TotalCount*** *int*, size of the semapore, which must be greater than zero. Default value is 1.
+
 ***@LockOwner*** *varchar(32)*, Specifies whether the lock is associated with a **Transaction** or a **Session**. Default is **Transaction**. When set to **Transaction**, the semaphore can only be acquired within a transaction and it will be automatically released when the transactioin is committed or rolled back. When set to **Session**, [***z.usp_ReleaseSemaphore***](#zusp_ReleaseSemaphore) must be called explicitly to release the locks.
 
 This procedure is used to control the concurrency of a process. For example, if multiple threads are calling a procedure like PROC1, it could lead to perfroamnce issue. By using this procedure, you can limit the number of concurrent executions.
@@ -220,6 +225,7 @@ exec z.usp_PrintString @str
 This procedure releases a semaphore
 
 ***@Resource*** *nvarchar(200)*, Name of the semaphore.
+
 ***@LockOwner*** *varchar(32)*, Specifies whether the lock is associated with a **Transaction** or a **Session**. Default is Transaction. 
 
 For more informaiton, please check [***z.usp_AcquireSemaphore***](#zusp_AcquireSemaphore).
