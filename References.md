@@ -2,6 +2,41 @@
 
 # Functions (Table-Valued)
 
+## z.fn_BuildQueryCopyTableSchema
+
+This function generates queries to replicate the definition of an existing table and create a new table with a specific name. Procedure [***z.usp_CopyTableSchema***](#zusp_CopyTableSchema) internally invoke this function to retrieve the queries and execute them to create the new table.
+
+**Arguments**
+
+***@FullSourceTableName*** *nvarchar(256)*, specifies the full name of the source table.
+
+***@FullTargetTableName*** *nvarchar(256)*, specifies the full name of the target table to be created.
+
+***@FileGroupOrPartitionScheme*** *nvarchar(128)*, specifies which file group or partition where the target table will be created: 
+- When set to *NULL*: the target table will be created on the same file group as the source table.
+- When set to *'Use default Database File Group'*, the target table will be created on the default file group of the database.
+- When set to *'Use Source Object Partition Scheme'*, the target table will be created on the partition scheme of the source table.
+- When set to *'File Group Name'*, the target table will be created on the specified file group.
+- when set to 'PartitionSchemeName(FieldName)', the target table will be created on the specified partition scheme
+
+***@CopyIdentity*** *bit*, specify whether or not keep the idenetity defintion from the source table:
+- When set to *1*, the identity definition from the source tale will be preserved in the target table.
+- when set to *0*, the identity definition will not be copied to the target table.
+
+***@DataCompression*** *varchar(20)* specify how the target table and index are compressed. 
+- When set to *NULL*, the compression configuration is same as the source table. 
+- When set to *'NONE'*, no compression will be applied.
+- When set to *'Row'*, row-level compression will be applied.
+- when set to *'PAGE'*, page-level compression will be applied.
+
+**Result set**
+
+|Ordinal|PartName|Definition|
+|---|---|---|
+|10000|Table|*Tabel Definition, one row only.*|
+|20000|Indexes|*Can include Primary key, Unique Key, Unique Index, Index, NONCLUSTERED COLUMNSORE, CLUSTERED COLUMNSTORE, PRIMARY XML, SECONDARY_XML_VALUE, SECONDARY_XML_PROPERTY,and SECONDARY_XML_PATH. Each row presents the definition of an index.*|
+|30000|Default|*each row presents the definition of a default constraint.*|
+
 # Procedures
 
 ## z.usp_AcquireSemaphore
@@ -38,6 +73,62 @@ exec z.usp_AcquireSemaphore 'Test1', 2 --  define a semaphore with size = 2
 
 Call [***z.usp_ReleaseSemaphore***](#zusp_ReleaseSemaphore) to manually relase an acquired semaphore. In this example, since the owner of the semaphore is Transaction, it will be release automatically when hte transaction is either committed or rolled back.
 
+## z.usp_ChangeServerRoleOwnerToSA
+
+Whan a server principal owns another server principal, it cannot be removed until ownership of the dependent principal is tranffered. This procedure transfer the ownership of any princiapls owned by this server principal to ***sa*** account. 
+
+**Arguments**
+
+***@CurrentOwnerName*** *nvarchar(128)*, SPecify the pattern of server principal name,which is the owner of the server role. if set to NULL, ownership of all principals, except those owned by ***sa***, will be transfered to ***sa***.
+
+## z.usp_CopyTableSchema
+
+This procedure creates a new table based on the defintion of an existing table. Internally it invokes function [***z.fn_BuildQueryCopyTableSchema***](#zfn_BuildQueryCopyTableSchema) to generate the queries for the table creation and execute them to create the new table table.
+
+***@FullSourceTableName*** *nvarchar(256)*, specifies the full name of the source table.
+
+***@FullTargetTableName*** *nvarchar(256)*, specifies the full name of the target table to be created.
+
+***@FileGroupOrPartitionScheme*** *nvarchar(128)*, specifies which file group or partition where the target table will be created. Default value is NULL.
+- When set to *NULL*: the target table will be created on the same file group as the source table.
+- When set to *'Use default Database File Group'*, the target table will be created on the default file group of the database.
+- When set to *'Use Source Object Partition Scheme'*, the target table will be created on the partition scheme of the source table.
+- When set to *'File Group Name'*, the target table will be created on the specified file group.
+- when set to 'PartitionSchemeName(FieldName)', the target table will be created on the specified partition scheme
+
+***@DropTargetTableIfExists*** *bit* Default value is 1:
+- When set to 1 (or not specified), the procedure will drop the target table if it already exists before creating the new table.
+- When set to 0, the procedure will not drop the existing target table, and it will throw an error if the table already exists.
+
+***@CopyIdentity*** *bit*, specify whether or not keep the idenetity defintion from the source table. Default value is 1.
+- When set to *1*, the identity definition from the source tale will be preserved in the target table.
+- when set to *0*, the identity definition will not be copied to the target table.
+
+***@CopyTableSchema*** *bit* Default value is 1
+- When set to 1, the procedure will create the target table without indexes and constraints.
+- When set to 0, the procedure will not create the target table. Specify this value if the target table already exists, you only need to copy other objects such as indexes and constraints.
+
+***@CopyIndexes*** *bit* Default is 1
+- When set to 1, the procedure will copy the indexes from the source table to the target table, including primary key and unique keys.
+- When set to 0, the procedure will not copy any indexes from the source table. Use this value if you want to exclude the indexes during the copy process.`
+
+***@CopyXMLIndexes*** *bit* Default is 1
+- When set to 1, the procedure will copy the XML indexes from the source table to the target table.
+- When set to 0, the procedure will not copy the XML indexes from the source table. Use this value if you want to exclude the XML indexes during the copy process.`
+
+***@CopyDefault*** *bit* Default value is 1
+- When set to 1, the procedure will copy the default constraints from the source table to the target table.
+- When set to 0, the procedure will not copy the default constraints from the source table to the target table.`
+
+***@ScriptAfterTableCreation*** *nvarchar(max)* = null, When set to a non-null value, the specified script will be executed after the target table is created and before all other dependent objects (like indexes, defaults, and keys) are created. This is typically used when you want to modify the column definitions in the target table while preserving all other objects such as indexes, defaults, and keys.
+
+***@DataCompression*** *varchar(20)* specify how the target table and index are compressed. 
+- When set to *NULL*, the compression configuration is same as the source table. 
+- When set to *'NONE'*, no compression will be applied.
+- When set to *'Row'*, row-level compression will be applied.
+- when set to *'PAGE'*, page-level compression will be applied.
+
+***@PrintCode*** *bit* = 0, When set to 1, the code to create target table will be printed.
 
 ## z.usp_PrintString
 This procedure uses the PRINT command to output a long string. If the string contains multiple lines, it is printed line by line. For lines exceeding 4000 characters, the procedure prints 4000 characters at a time.
