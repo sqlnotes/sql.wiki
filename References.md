@@ -139,36 +139,8 @@ create partition scheme PS_Test as partition PF_Test  to ([PRIMARY])
 select * 
 from z.fn_BuildQueryCreatePartitionForDateRange(NULL, 'PF_Test', 'Hourly', 4, '2025-01-01', null, 6, 'Default')
 rollback
-/*
-Ordinal     SQL                                                                                                                                  Date
------------ ------------------------------------------------------------------------------------------------------------------------------------ -----------------------
-1           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 00:00:00.000
-2           declare @ID datetime = convert(datetime,'2025-01-01 00:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 00:00:00.000
-3           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 00:00:00.000
-4           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 04:00:00.000
-5           declare @ID datetime = convert(datetime,'2025-01-01 04:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 04:00:00.000
-6           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 04:00:00.000
-7           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 08:00:00.000
-8           declare @ID datetime = convert(datetime,'2025-01-01 08:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 08:00:00.000
-9           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 08:00:00.000
-10          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 12:00:00.000
-11          declare @ID datetime = convert(datetime,'2025-01-01 12:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 12:00:00.000
-12          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 12:00:00.000
-13          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 16:00:00.000
-14          declare @ID datetime = convert(datetime,'2025-01-01 16:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 16:00:00.000
-15          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 16:00:00.000
-16          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 20:00:00.000
-17          declare @ID datetime = convert(datetime,'2025-01-01 20:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 20:00:00.000
-18          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 20:00:00.000
-19          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-02 00:00:00.000
-20          declare @ID datetime = convert(datetime,'2025-01-02 00:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-02 00:00:00.000
-21          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-02 00:00:00.000
-
-(21 rows affected)
-
-*/
 ```
-
+![Example Image z.fn_BuildQueryCreatePartitionForDateRange](./images/references/fn_BuildQueryCreatePartitionForDateRange.png)
 
 # Procedures
 
