@@ -98,6 +98,78 @@ select * from z.fn_BuildQueryCopyUserPermission('dbo', 'NewUser')
 ```
 ![Example Image z.fn_BuildQueryCopyTableSchema](./images/references/fn_BuildQueryCopyUserPermission.png)
 
+## z.fn_BuildQueryCreatePartitionForDateRange
+
+This function generates queries to split existing partition ranges. It's specifically designed for datetime related partition functions.Schema z partition utilize a combination of number of seconds since January 1, 1900 and a sequence number. This approach is fully supported.
+
+**Arguments**
+
+***@ObjectName*** *nvarchar(300)* = null, The name of the partitioned table. This parameter allows function to identify associated partition function. If it's NULL, the ***@PartitionFunctionName*** must be provided. Both  ***@ObjectName*** and ***@PartitionFunctionName*** cann not be NULL at the same time. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
+
+***@PartitionFunctionName*** *nvarchar(128)* = null, The name of the partition funciton, If it's NULL, ***@ObjectName*** will be used to determine the partition function. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
+
+***@PartitionRangeType*** *varchar(30)* = 'Monthly', Specify the type of the partition range. Valid options include Minute, Hourly, Daily, Weekly, Monthly, and Yearly.
+
+***@PartitionRangeTypeInterval*** *int* = 1, Works in conjunction with ***@PartitioinRangeType*** to define the duration of data in each partition range. For example, when ***@PartitionRangeType*** is set to 'Hourly' and ***@PartitionRangeTypeInterval*** is 4, each partition will present 4 hours of data.
+
+***@DateFrom*** *datetime* = null, Specifies the start date for creating partitions. When this parameter is NULL, the current server datetime will be used as the default value.
+
+***@DateTo*** *datetime* = null, Specifies the end date for creating partitions. When this parameter is null, number of partions specified in ***@NumberOfPartitions*** will be created. If a value is provided, partitions will be created based on the this date range, overriding the value specified in ***@NumberOfPartitions***.
+
+***@NumberOfPartitions*** *int* = 3,  Specify number of partitions to be created. 
+- If this value is positive, the partition will be created sarting from ***@DateFrom*** and moving forward. 
+- If this value is negative, the partition will be created starting from ***@DateFrom*** and moving backword. 
+- if both ***@DateFrom*** and ***@DateTo*** are specified, this parameter will be ignored.
+
+***@FileGroup*** *nvarchar(128)* = null, specify the filegroup to be used for next partition. if set to NULL, 'Default' or '[Default]', the default filegroup will be used.
+
+**Result Set**
+
+|Field Name|Data Type|Description|
+|---|---|---|
+|Ordinal|int|The query execution order.|
+|SQL|nvarchar(max)|The generated queries|
+|Date|datetime|Partition boundary values|
+
+**Example**
+``` sql
+begin tran
+create partition function PF_Test (datetime) as range left for values ()
+create partition scheme PS_Test as partition PF_Test  to ([PRIMARY])
+select * 
+from z.fn_BuildQueryCreatePartitionForDateRange(NULL, 'PF_Test', 'Hourly', 4, '2025-01-01', null, 6, 'Default')
+rollback
+/*
+Ordinal     SQL                                                                                                                                  Date
+----------- ------------------------------------------------------------------------------------------------------------------------------------ -----------------------
+1           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 00:00:00.000
+2           declare @ID datetime = convert(datetime,'2025-01-01 00:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 00:00:00.000
+3           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 00:00:00.000
+4           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 04:00:00.000
+5           declare @ID datetime = convert(datetime,'2025-01-01 04:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 04:00:00.000
+6           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 04:00:00.000
+7           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 08:00:00.000
+8           declare @ID datetime = convert(datetime,'2025-01-01 08:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 08:00:00.000
+9           alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 08:00:00.000
+10          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 12:00:00.000
+11          declare @ID datetime = convert(datetime,'2025-01-01 12:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 12:00:00.000
+12          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 12:00:00.000
+13          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 16:00:00.000
+14          declare @ID datetime = convert(datetime,'2025-01-01 16:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 16:00:00.000
+15          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 16:00:00.000
+16          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 20:00:00.000
+17          declare @ID datetime = convert(datetime,'2025-01-01 20:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-01 20:00:00.000
+18          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-01 20:00:00.000
+19          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-02 00:00:00.000
+20          declare @ID datetime = convert(datetime,'2025-01-02 00:00:00.0000000', 121);alter partition function [PF_Test]() split range (@ID);  2025-01-02 00:00:00.000
+21          alter partition scheme [PS_Test] next used [PRIMARY];                                                                                2025-01-02 00:00:00.000
+
+(21 rows affected)
+
+*/
+```
+
+
 # Procedures
 
 ## z.usp_AcquireSemaphore
