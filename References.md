@@ -142,6 +142,95 @@ rollback
 ```
 ![Example Image z.fn_BuildQueryCreatePartitionForDateRange](./images/references/fn_BuildQueryCreatePartitionForDateRange.png)
 
+## z.fn_BuildQueryCreateTrace
+
+This function generates queries to create trace with Schema z trace framework. It essentially performs reverse engineering on an existing trace.
+
+**Arguments**
+
+***@TraceID*** *int*, Specify the existing trace ID.
+
+**Result Set**
+
+|Field Name|Data Type|Description|
+|---|---|---|
+|Ordinal|int|The query execution order.|
+|Script|nvarchar(max)|The generated queries|
+
+**Example**
+``` sql
+select * from z.fn_BuildQueryCreateTrace(1)
+```
+![Example Image z.fn_BuildQueryCreateTrace](./images/references/fn_BuildQueryCreateTrace.png)
+
+
+## z.fn_BuildQueryForcePartitionRetentionPolicy
+
+This function generates queries to create partitons or swap out partitions in tables.
+
+**Arguments**
+
+***@PartitionFunctionName*** *nvarchar(128)*, Specifies the name of the partition.
+
+***@PartitionRangeType*** *varchar(20)*, Specify the type of the partition range. Valid options include Minute, Hourly, Daily, Weekly, Monthly, and Yearly.
+
+***@PartitionRangeTypeInterval*** *int*, Works in conjunction with ***@PartitioinRangeType*** to define the duration of data in each partition range. For example, when ***@PartitionRangeType*** is set to 'Hourly' and ***@PartitionRangeTypeInterval*** is 4, each partition will present 4 hours of data.
+
+***@ForwardedPartitionCount*** *int*, Specifies number of partitions will be created from ***@Today***.
+
+***@NextPartitionFileGroup*** *nvarchar(128)*, specify the filegroup to be used for next partition. if set to NULL, 'Default' or '[Default]', the default filegroup will be used.
+
+***@PartitionsToKeep*** *int*, Specifies the number of partition to retain up to ***@Today***. The partitions older than this will be swapped out as tables with format *SourceSchema.SourceTableName_Partition_yyyyMMddHHmm*.
+
+***@ArchivedSwappedPartitions*** *bit*, Specify whether or not the swapped-out partition should be kept in the database. If set to 0, the swapped-out parttion will be removed.
+
+***@Today*** *datetime* = null, Specifies the date of today. If NULL, current server datetime will be used by default.
+
+## z.fn_CleanseScheduleParameter ##
+
+This function is used to standardize parameters sent into the function.
+
+**Arguments**
+
+***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequence. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
+
+***@Interval*** *int* = 1,  Specifies internal for the schedule
+
+***@ByDay*** varchar(8000) = null, specifies days when ***@Frenquency*** is set to Weekly or Monthly. 
+- For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
+- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wendesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
+
+***@IntradayFrequency*** *varchar(20)* = 'Second', Specifies the intraday frequency, valid options include hourly, minute, second, Specific.
+
+***@IntradayInterval*** *int* = 10, Specifies intraday interval.
+
+***@ByTime*** *varchar(8000)* = '00:00', Specifies execution time(s) within a day. Multiple times can be provided, such as '12:30, 18:45'. It can present ranges, such as '16:40-3:50, 4:20-8:50'
+
+***@StartDate*** *date* = null, Specifies the schedule start date
+
+***@EndDate*** *date* = null, Specifies the schedule end date
+
+**Example**
+``` sql
+select * 
+from z.fn_CleanseScheduleParameter('Mon', 1, '1st Mon, last Tue, wen','hh', 2, '6:30-18:30', '2025-01-02', '2025-06-30')
+```
+
+**Result Set**
+|Field Name|Data Type|Result from the example|
+|---|---|---|
+|ScheduleID|uniqueidentifier|'F7CCA62F-999A-49FC-22EE-614449143EAC' An MD5 hash value of Description field|
+|Frequency|varchar(20)|'Monthly'|
+|Interval|int|1|
+|ByDay|varchar(8000)|'First Monday,Last Tuesday', 'wen' in the parameter will be ignored since specific week in the month is not specified.|
+|IntradayFrequency|varchar(20)|'Hourly'|
+|IntradayInterval|int|2|
+|ByTime|varchar(8000)|'06:30:00-18:30:00'|
+|StartDate|Date|'2025-01-02'|
+|EndDate|Date|'2025-06-30'|
+|Description|varchar(8000)|'every month on First Monday, Last Tuesday every 2 hours between 06:30:00 and 18:30:00 from 2025-01-02 to 2025-06-30'|
+
+
 # Procedures
 
 ## z.usp_AcquireSemaphore
