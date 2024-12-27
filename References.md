@@ -219,7 +219,7 @@ from z.fn_CleanseScheduleParameter('Mon', 1, '1st Mon, last Tue, wen','hh', 2, '
 **Result Set**
 |Field Name|Data Type|Result from the example|
 |---|---|---|
-|ScheduleID|uniqueidentifier|'F7CCA62F-999A-49FC-22EE-614449143EAC' An MD5 hash value of Description field|
+|ScheduleID|uniqueidentifier|'F7CCA62F-999A-49FC-22EE-614449143EAC' An MD5 hash value of Description field.|
 |Frequency|varchar(20)|'Monthly'|
 |Interval|int|1|
 |ByDay|varchar(8000)|'First Monday,Last Tuesday', 'wen' in the parameter will be ignored since specific week in the month is not specified.|
@@ -230,6 +230,358 @@ from z.fn_CleanseScheduleParameter('Mon', 1, '1st Mon, last Tue, wen','hh', 2, '
 |EndDate|Date|'2025-06-30'|
 |Description|varchar(8000)|'every month on First Monday, Last Tuesday every 2 hours between 06:30:00 and 18:30:00 from 2025-01-02 to 2025-06-30'|
 
+## z.fn_DecodeZSequenceID
+
+This function decodes a Z sequence, a bigint value encoded with number of seconds since January 1, 1900 and a sequence part, into its respective datetime and sequence componets.
+
+**Arguments**
+
+***@SequenceID*** *bigint*, Specifies z Sequence value
+
+**Resulst set**
+|Field Name|Data Type|Description|
+|---|---|---|
+|Date|datetime|Datetime part of the z Sequence|
+|Sequence|bigint|integer part of the z Sequence|
+
+**Example**
+``` sql
+select s.Seq, d.Date, d.Sequence
+from (select z.fn_GenerateZSequenceID('2001-12-26 13:22:15', 123) Seq) s
+	cross apply z.fn_DecodeZSequenceID(s.Seq) d
+/*
+Seq                  Date                    Sequence
+-------------------- ----------------------- --------------------
+863922399907676283   2001-12-26 13:22:15.000 123
+*/
+```
+
+## z.fn_FromSQLAgentSchedule
+
+This function converts the SQL Server agent schedule definition into the schedule definition in Schema z.
+
+**Arguments**
+
+ The defintion of the parameter can also be found here [sp_add_schedule](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-add-schedule-transact-sql).
+
+***@freq_type*** *int*, A value indicating when a job is to be executed. @freq_type is int, with a default of 0, and can be one of these values.
+|Value|Description|
+|---|---|
+|1|Once|
+|4|Daily|
+|8|Weekly|
+|16|Monthly|
+|32|Monthly, relative to @freq_interval|
+|64|Run when SQL Server Agent service starts|
+|128|Run when the computer is idle (not supported in Azure SQL Managed Instance)|
+
+***@freq_interval*** *int*, The days that a job is executed. @freq_interval is int, with a default of 1, and depends on the value of @freq_type.
+|Value of @freq_type|Effect on @freq_interval|
+|---|---|
+|1 (once)|@freq_interval is unused.|
+|4 (daily)|Every @freq_interval days.|
+|8 (weekly)|@freq_interval is one or more of the following (combined with an OR logical operator):|
+||1 = Sunday|
+||2 = Monday|
+||4 = Tuesday|
+||8 = Wednesday|
+||16 = Thursday|
+||32 = Friday|
+||64 = Saturday|
+|16 (monthly)|On the @freq_interval day of the month.|
+|32 (monthly relative)|@freq_interval is one of the following:|
+||1 = Sunday
+||2 = Monday
+||3 = Tuesday
+||4 = Wednesday
+||5 = Thursday
+||6 = Friday
+||7 = Saturday
+||8 = Day
+||9 = Weekday
+||10 = Weekend day
+|64 (when SQLServerAgent service starts)|@freq_interval is unused.|
+|128|@freq_interval is unused.|
+
+***@freq_subday_type*** *int*, Specifies the units for @freq_subday_interval. @freq_subday_type is int, with a default of 0, and can be one of these values.
+|Value|Description|
+|---|---|
+|1|At the specified time|
+|2|Seconds|
+|4|Minutes|
+|8|Hours|
+
+***@freq_subday_interval*** *int*, The number of @freq_subday_type periods to occur between each execution of a job. @freq_subday_interval is int, with a default of 0. The interval must be at least 10 seconds long. @freq_subday_interval is ignored in those cases where @freq_subday_type is equal to 1.
+
+***@freq_relative_interval*** *int*, A job's occurrence of @freq_interval in each month, if @freq_interval is 32 (monthly relative). @freq_relative_interval is int, with a default of 0, and can be one of these values. @freq_relative_interval is ignored in those cases where @freq_type isn't equal to 32.
+|Value|Description|
+|---|---|
+|1|First|
+|2|Second|
+|4|Third|
+|8|Fourth|
+|16|Last|
+
+***@freq_recurrence_factor*** *int*, The number of weeks or months between the scheduled execution of a job. @freq_recurrence_factor is used only if @freq_type is 8, 16, or 32. @freq_recurrence_factor is int, with a default of 0.
+
+***@active_start_date*** *int*, The date on which execution of a job can begin. @active_start_date is int, with a default of NULL, which indicates today's date. The date is formatted as yyyyMMdd. If @active_start_date isn't NULL, the date must be greater than or equal to 19900101.
+
+
+***@active_end_date*** *int*, The date on which execution of a job can stop. @active_end_date is int, with a default of 99991231, which indicates December 31, 9999. Formatted as yyyyMMdd.
+
+
+***@active_start_time*** *int*, The time on any day between @active_start_date and @active_end_date to begin execution of a job. @active_start_time is int, with a default of 000000, which indicates 12:00:00 A.M. on a 24-hour clock, and must be entered using the form HHmmss
+
+
+***@active_end_time*** *int*, The time on any day between @active_start_date and @active_end_date to end execution of a job. @active_end_time is int, with a default of 235959, which indicates 11:59:59 P.M. on a 24-hour clock, and must be entered using the form HHmmss.
+
+**Example**
+``` sql
+select * 
+from z.fn_FromSQLAgentSchedule(4, 1, 4, 60, 0, 0,20170720,99991231, 0, 235959)
+```
+
+**Result Set**
+|Field Name|Data Type|Result from the example|
+|---|---|---|
+|ScheduleID|uniqueidentifier|'0BF4408E-3BC2-45B1-757B-2A27422D0876' An MD5 hash value of Description field.|
+|Frequency|varchar(20)|'Daily'|
+|Interval|int|1|
+|ByDay|varchar(8000)|NULL|
+|IntradayFrequency|varchar(20)|'Minute'|
+|IntradayInterval|int|60|
+|ByTime|varchar(8000)|'00:00:00-23:59:59'|
+|StartDate|Date|'2017-07-20'|
+|EndDate|Date|'9999-12-31'|
+|Description|varchar(8000)|'every day every 60 minutes between 00:00:00 and 23:59:59 from 2017-07-20'|
+
+## z.fn_GetColumnReferencesFromQueryPlan
+This function extracts referenced objects and columns from an execution plan.
+
+**Arguments**
+
+***@ExecutionPlan*** *xml*, Specifies the query plan
+
+**Result Set**
+|Field Name|Data Type|Description|
+|---|---|---|
+|ServerName|nvarchar(4000)|Linked server name, if specified in the execution plan.|
+|DatabaseName|nvarchar(4000)|Name of the database referenced in the execution plan.|
+|SchemaName|nvarchar(4000)|Name of the schema containing the referenced object.|
+|ObjectName|nvarchar(4000)|Name of the object.|
+|ColumnName|nvarchar(4000)|Name of the column referenced in the execution plan.|
+
+## z.fn_ParseScheduleName
+This function extracts the Schema Z job schedule defintion from a schedule name that was generated when converting a schedule from the Schema z format to a SQL Agent job schedule definition.
+
+When a schedule defined in the Schema z format is converted to a SQL Agent job schedule, a schedule name is automatically generated. This funciton parses the generated name to extract and reconstruct the orginal Schema z job schedule definition.
+
+**Agumanet**
+
+***@ScheduleName*** *varchar(128)*, Specifies the schedule name
+
+**Example**
+``` sql
+declare @ScheduleName nvarchar(128)
+select @ScheduleName = name from z.fn_ToSQLAgentSchedule('Daily', 1, null, 'minute', 15, '06:00-18:00', null, null)
+select @ScheduleName
+select * 
+from z.fn_ParseScheduleName(@ScheduleName)
+/*
+--------------------------------------------------------------------------------------------------------------------------------
+Schema z: 4-1-4-15-0-0-19900101-99991231-60000-180000
+
+(1 row affected)
+
+ScheduleID                           Frequency Interval    ByDay  IntradayFrequency    IntradayInterval ByTime              StartDate  EndDate    Description
+------------------------------------ --------- ----------- ------ -------------------- ---------------- ------------------- ---------- ---------- --------------------------------------------------------
+88CE344F-4061-2488-6F26-6FA5550F675C Daily     1           NULL   Minute               15               06:00:00-18:00:00   1990-01-01 9999-12-31 every day every 15 minutes between 06:00:00 and 18:00:00
+
+(1 row affected)
+
+*/
+```
+**Result Set**
+|Field Name|Data Type|Result from the example|
+|---|---|---|
+|ScheduleID|uniqueidentifier|'88CE344F-4061-2488-6F26-6FA5550F675C' An MD5 hash value of Description field.|
+|Frequency|varchar(20)|'Daily'|
+|Interval|int|1|
+|ByDay|varchar(8000)|NULL|
+|IntradayFrequency|varchar(20)|'Minute'|
+|IntradayInterval|int|15|
+|ByTime|varchar(8000)|'06:00:00-18:00:00'|
+|StartDate|Date|'1990-01-01'|
+|EndDate|Date|'9999-12-31'|
+|Description|varchar(8000)|'every day every 15 minutes between 06:00:00 and 18:00:00'|
+
+## z.fn_ReadLinesFromString
+This function reads lines from a string. It utilizes a Comment Table Expression(CTE) to implement a loop for line extraction. If the input string contrains more than 100 lines, the **MaxRecursion** option must be specified.
+
+**Arguments**
+
+***@Str*** *nvarchar(max)*, Specifies a string to be processed
+
+**Result set**
+|Field Name|Data Type|Description|
+|---|---|---|
+|Ordinal|int|Line Number|
+|Value|nvarchar(max)|Content of the line|
+
+**Example**
+``` sql
+select * 
+from z.fn_ReadLinesFromString('
+a
+b
+c')
+option(maxrecursion 0);
+/*
+Ordinal     Value
+----------- ----------
+1           
+2           a
+3           b
+4           c
+
+(4 rows affected)
+*/
+```
+
+**Notes**
+- The **MAXRECURSION** option ensures that the function can process more than 100 loops, as SQL Server enforces a default recursion limit of 100 for CTEs.
+
+## z.fn_SplitString
+This function splits a string into rows of substrings based on a specified separator. Unlike SQL Sever's builtin **string_split** function, which only supports single-character separators, this function allows separators up to 100 characters in length.
+
+**Arguments**
+
+***@Str*** *nvarchar(max)*, Specifies a string to be split.
+
+***@Separator*** *nvarchar(100)* specifies the separator used for splitting the string.
+
+**Result set**
+|Field Name|Data Type|Description|
+|---|---|---|
+|Ordinal|int|Position of the substring|
+|Value|nvarchar(max)|Substring extracted from the input string|
+
+**Example**
+The following example splits a string using **~~** as the separator:
+``` sql
+select * 
+from z.fn_SplitString('a~~b~~c~~d', '~~')
+option(maxrecursion 0);
+/*
+Ordinal     Value
+----------- --------
+1           a
+2           b
+3           c
+4           d
+
+(4 rows affected)
+*/
+```
+
+**Notes**
+- The **MAXRECURSION** option ensures that the function can process more than 100 loops, as SQL Server enforces a default recursion limit of 100 for CTEs.
+- This function is particularly useful when a multi-character separator is required, which is not supported by **string_split**.
+
+## z.fn_SplitStringFixedLength
+This function splits a string into rows of substrings where each substring is a fixed length as specified by the user.
+
+**Arguments**
+
+***@Str*** *nvarchar(max)*, Specifies a string to be split.
+
+***@Length*** *int* specifies the length of each substrings.
+
+**Result set**
+|Field Name|Data Type|Description|
+|---|---|---|
+|Ordinal|int|Position of the substring|
+|Value|nvarchar(max)|Substring extracted from the input string|
+
+**Example**
+``` sql
+select *
+from z.fn_SplitStringFixedLength('abcdefg', 2)
+option(maxrecursion 0);
+/*
+Ordinal     Value
+----------- --------
+1           ab
+2           cd
+3           ef
+4           g
+
+(4 rows affected)
+*/
+```
+**Notes**
+- The **MAXRECURSION** option ensures that the function can process more than 100 iterations, as SQL Server enforces a default recursion limit of 100 for CTEs.
+
+## z.fn_SqlVariantToDateTime
+This function extract datetime value from a **sql_variant** input. It's particularly used in partition management scenarios within Schema Z, where partition boundary values are stored as **sql_variant** in system view **sys.partition_range_values**. The function supports converting various date and value types, including the date portion of Schema z sequence (datetime-encoded bigints).
+
+**Arguments**
+
+***@value*** *sql_variant*, partition boundary value to be converted.
+
+**Result set**
+|Field Name|Data Type|Description|
+|---|---|---|
+|BaseDataType|varchar|The base type of the input parameter|
+|Value|datetime|The extracted datetime value from the input parameter.|
+
+## z.fn_ToSQLAgentSchedule
+This function converts a schedule defined in Schema z format into one or multiple equivalent SQL Server Agent schedules.
+
+**Arguments**
+
+***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequence. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
+
+***@Interval*** *int* = 1,  Specifies internal for the schedule
+
+***@ByDay*** varchar(8000) = null, specifies days when ***@Frenquency*** is set to Weekly or Monthly. 
+- For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
+- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wendesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
+
+***@IntradayFrequency*** *varchar(20)* = 'Second', Specifies the intraday frequency, valid options include hourly, minute, second, Specific.
+
+***@IntradayInterval*** *int* = 10, Specifies intraday interval.
+
+***@ByTime*** *varchar(8000)* = '00:00', Specifies execution time(s) within a day. Multiple times can be provided, such as '12:30, 18:45'. It can present ranges, such as '16:40-3:50, 4:20-8:50'
+
+***@StartDate*** *date* = null, Specifies the schedule start date
+
+***@EndDate*** *date* = null, Specifies the schedule end date
+
+**Result Set**
+
+|Field Name|Data Type|Description|
+|---|---|---|
+|Name|varchar(128)|The schedule name, encoded with other returned fields. This allows resuse of an existing SQL Server Agent schedule for multiple Schema z schedule, avoiding duplication.|
+|freq_type|int|A value indicating when a job is to be executed. @freq_type is int, with a default of 0, and can be one of these values.|
+|freq_interval|int|The days that a job is executed. freq_interval is int, with a default of 1, and depends on the value of freq_type.|
+|freq_subday_type|int|The units for freq_subday_interval. @freq_subday_type is int, with a default of 0, and can be one of these values.|
+|freq_subday_interval|int|The number of freq_subday_type periods to occur between each execution of a job.|
+|@freq_relative_interval|int|A job's occurrence of freq_interval in each month, if@freq_interval is 32 (monthly relative). freq_relative_interval is int, with a default of 0, and can be one of these values. freq_relative_interval is ignored in those cases where freq_type isn't equal to 32.|
+|@freq_recurrence_factor|int|The number of weeks or months between the scheduled execution of a job. freq_recurrence_factor is used only if freq_type is 8, 16, or 32. freq_recurrence_factor is int, with a default of 0.|
+|@active_start_date|int|The date on which execution of a job can begin. @active_start_date is int, with a default of NULL, which indicates today's date. The date is formatted as yyyyMMdd. If @active_start_date isn't NULL, the date must be greater than or equal to 19900101.|
+|active_end_date|int|The date on which execution of a job can stop. @active_end_date is int, with a default of 99991231, which indicates December 31, 9999. Formatted as yyyyMMdd.|
+|active_start_time|int|The time on any day between @active_start_date and @active_end_date to begin execution of a job. @active_start_time is int, with a default of 000000, which indicates 12:00:00 A.M. on a 24-hour clock, and must be entered using the form HHmmss|
+|@active_end_time|int|The time on any day between @active_start_date and @active_end_date to end execution of a job. @active_end_time is int, with a default of 235959, which indicates 11:59:59 P.M. on a 24-hour clock, and must be entered using the form HHmmss.|
+
+For detailed information, visit [***z.fn_FromSQLAgentSchedule***](#zfn_FromSQLAgentSchedule)
+
+**Example**
+``` sql
+select * 
+from z.fn_ToSQLAgentSchedule('Monthly', 1, 'First Monday, last Friday, 10, 11, 12', 'minute', 15, '06:00-18:00', null, null)
+```
+![Example Image z.fn_ToSQLAgentSchedule](./images/references/fn_ToSQLAgentSchedule.png)
 
 # Procedures
 
@@ -375,7 +727,7 @@ The function ***z.fn_GenerateZSequenceID*** is designed to generate a unique seq
 
 The function ***z.fn_GetZSequenceID*** is designed to generate a unique sequece ID with current UTC datetime.
 
-The function ***z.fn_DecodeZSequenceID*** is used to decode a datetime encoded bigint back to datetime and sequence number.
+The function [***z.fn_DecodeZSequenceID***](#zfn_DecodeZSequenceID) is used to decode a datetime encoded bigint back to datetime and sequence number.
 
 The function ***z.fn_ZSequenceIDToDatetime*** is used to extract datetime from encoded bigint
 
