@@ -1,5 +1,107 @@
 # Functions (Scaler-Valued)
 
+## z.fn_GenerateRandomDate
+
+This function generates a random date within a specified date range. The randomnessis determinded by a provided floating-point number bwtween 0 and 1. If the date range is notspecified, the funciton defauls to generating dates witin a range of one year ago to one year in the future.
+
+**Arguments**
+
+***@Rand*** *float*, A ramdom number between 0 and 1 used to calculate the random date. 
+
+***@DateFrom*** *datetime*, The start date for the range. Default to a year ago if NULL.
+
+***@DateTo*** *datetime*, The end date for the range.Default to a year from now if NULL.
+
+***Return Data Type: datetime***
+
+**Example**
+``` sql
+select z.fn_GenerateRandomDate(rand(), null, null)
+/*
+-----------------------
+2024-11-13 20:01:56.033
+
+(1 row affected)
+*/
+```
+
+## z.fn_GenerateZSequenceID
+This function generates a Schema z encoded Sequence ID based on a givin datetime and sequnce number. The result is a bigint value that encodes both datetime and the sequence number provided.
+
+**Arguments**
+
+***@Date*** *datetime*, The datetime in the encoded sequence number.
+
+***@SeqGeneralID*** *bigint* The sequence number  in the sequence number 
+
+***Return Data Type: bigint***
+
+**Augorithm**
+The function encodes the sequence ID using the formula. If the sequence number exceeds 268435456 (2^28) for the same second, the encoded sequence ID may produce duplicates. 
+
+``` sql
+DATEDIFF_BIG(second, '1900-01-01', @Date) * 268435456 | @SeqGeneralID
+```
+
+**Example**
+``` sql
+select z.fn_GenerateZSequenceID('2022-02-02 22:22:22', 1000)
+/*
+--------------------
+1034236001309950952
+
+(1 row affected)
+*/
+```
+
+## z.fn_GetExpectedName
+This function generates a stadardized name for an object or index based on its attributes. By applying a consistent naming convention, this function ensure that objects or indexes with the same set of attributes are always assigned the same name. It is primarily intended for enforcing naming convention with Schema Z but can be adapted to align with custom conventions.
+
+**Arguments**
+
+***@Type*** *varchar(50)*, Specifies the type of the object. It can be Index, UniqueKey, PrimaryKey, NONCLUSTERED COLUMNSTORE, CLUSTERED COLUMNSTORE, ForeignKey, Default, PRIMARY_XML, SECONDARY_XML_PATH, SECONDARY_XML_VALUE, and SECONDARY_XML_PROPERTY.
+
+***@ParentSchemaName*** *nvarchar(128)*, Specifies the schema name of the parent object.
+
+***@ParentObjectName*** nvarchar(128), Specifies the name of the parent object object.
+
+***@Columns*** *nvarchar(max)*, Specifies the columns referenced by the object or index separated by commas. Use NULL for columnstore indexes.
+
+***@ReferencedSchemaName*** *sysname*, Specifies the schema name of the referenced object for foreign keys.
+
+***@ReferencedObjectName*** *sysname*, Specifies the name of the the refereced object name for foreign keys.
+
+***Return Data Type: nvarchar(128)***
+
+**Schema z naming convention**
+|Type|Naming Pattern|Description|
+|---|---|---|
+|Index|IX_SchemaName_ObjectName_IndexCol1_IndexCol2...|Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.|
+|UniqueKey|UQ_SchemaName_ObjectName_KeyCol1_KeyCol2...|Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.|
+|PrimaryKey|PK_SchemaName_ObjectName|Key columns are not specified in the name.|
+|NONCLUSTERED COLUMNSTORE|NCI_SchemaName_ObjectName|Key columns are not specified in the name.|
+|CLUSTERED COLUMNSTORE|CCI_SchemaName_ObjectName|Key columns are not specified in the name.|
+|ForeignKey|FK_SchemaName_ObjectName_ReferencedSchemaName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...|Includes referenced schema name when different from the foreign key schema.|
+|ForeignKey|FK_SchemaName_ObjectName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...|Excludes referenced schema name when same as the foreign key schema.|
+|Default|FK_SchemaName_ObjectName_DefaultColumnName...|Only one column should be involved in a default onject.|
+|PRIMARY_XML|IX_XML_PR_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
+|SECONDARY_XML_PATH|IX_XML_P_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
+|SECONDARY_XML_VALUE|IX_XML_V_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
+|SECONDARY_XML_PROPERTY|IX_XML_R_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
+
+**Example**
+``` sql
+select z.fn_GetExpectedName('Index', 'z', 'test', 'col1,col2', null, null) ExpectedName;
+/*
+ExpectedName
+----------------------
+IX_z_test_col1_col2
+
+(1 row affected)
+*/
+```
+
+
 # Functions (Table-Valued)
 
 ## z.fn_BuildQueryCopyLogin
