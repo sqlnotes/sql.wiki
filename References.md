@@ -14,7 +14,7 @@ This function generates a random date within a specified date range. The randomn
 
 ***Return Data Type: datetime***
 
-**Example**
+**Examples**
 ``` sql
 select z.fn_GenerateRandomDate(rand(), null, null)
 /*
@@ -43,7 +43,7 @@ The function encodes the sequence ID using the formula. If the sequence number e
 DATEDIFF_BIG(second, '1900-01-01', @Date) * 268435456 | @SeqGeneralID
 ```
 
-**Example**
+**Examples**
 ``` sql
 select z.fn_GenerateZSequenceID('2022-02-02 22:22:22', 1000)
 /*
@@ -89,7 +89,7 @@ This function generates a stadardized name for an object or index based on its a
 |SECONDARY_XML_VALUE|IX_XML_V_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
 |SECONDARY_XML_PROPERTY|IX_XML_R_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
 
-**Example**
+**Examples**
 ``` sql
 select z.fn_GetExpectedName('Index', 'z', 'test', 'col1,col2', null, null) ExpectedName;
 /*
@@ -101,6 +101,78 @@ IX_z_test_col1_col2
 */
 ```
 
+## z.fn_GetFullErrorMessage
+This function retrieves and composes a detailed error message from a code execution when an error occurs within the scope of a **TRY...CATCH** block. It is particularly usefull for loggin or debugging purposes, as it consolidates information about the error, including message, serity, state and line number.
+
+**Arguments**
+
+None
+
+***Return Data Type: nvarchar(max)***
+
+**Examples**
+
+``` sql
+begin try
+raiserror('My error message.', 16, 1)
+end try
+begin catch
+	print z.fn_GetFullErrorMessage()
+end catch
+/*
+Msg 50000, Level 16, State 1, Line 2
+My error message.
+*/
+```
+When there is no error.
+``` sql
+print z.fn_GetFullErrorMessage()
+/*
+Msg , Level , State , Line 
+(NULL)
+*/
+```
+
+## z.fn_GetPeriodStart
+
+This function calculates the starting date of a specified period for a given date. It supports various period type, intervals, and optional custom starting date to accommodate flexible date calculation. The function also considers the **@@datefirst** setting for weekly periond
+
+**Arguments**
+
+***@Date*** *datetime*, Specifies the date for which the starting date of the period is to be calculated.
+
+***@Period*** *varchar(20)*, Specifies the period type. Valid options are **Second**, **Minute**, **Hourly**, **Daily**, **Weekly**, **Monthly**, and **Yearly**.
+
+***@Interval*** *int*, Specifies the number of ***@Period***, for example, if ***@Period*** = minute and ***@Interval*** = 5, it returns the start time of the 5 mintue interval.
+
+***@StartDate*** *datetime2* = null, Specifies the custom base date to calculate the period. If NULL, it defaults to January 1, 0006 (a Sunday).
+
+**Behavior**
+
+- **Weekly period**: The funciton adjust calculation of the period start based on the value of **@@datefirst**. This ensures that the returned start date aligns with the specified first day of the week.
+- **Intervals**: The **@Interval** arameter allows for multi-period calculation. For example:
+	- A 3-month interval(@Period = 'Monthly', @Interval = 1) would return the start date of the quarter.
+	- A 5-minute interval(@Period = 'Minute', @Interval = 5) would return the start of the nearest 5-minute segment.
+- **Custom Start Date**: The optional **@StartDate** parameter is useful for scenarios like fiscal calendar calcuation. For example, to calculate the start of the fiscal quarters if the fisical year begins in April.
+
+**Examples**
+
+``` sql
+select z.fn_GetPeriodStart('2024-12-26 14:07:30', 'Minute', 5, null);
+-- Returns: 2024-12-26 14:05:00 (Start of the 5-minute interval)
+```
+``` sql
+set datefirst 1; -- Set Monday as the first day of the week
+select z.fn_GetPeriodStart('2024-12-26', 'Weekly', 1, null);
+-- Returns: 2024-12-23 (Monday, start of the week)
+```
+``` sql
+select z.fn_GetPeriodStart('2024-12-26', 'Monthly', 3, '2024-01-01');
+-- Returns: 2024-10-01 (Start of the current quarter based on a 3-month interval)
+
+select z.fn_GetPeriodStart('2024-12-26', 'Monthly', 3, '2024-02-01');
+-- Returns: 2024-11-01 (Start of the current quarter based on a 3-month interval)
+```
 
 # Functions (Table-Valued)
 
@@ -113,7 +185,7 @@ This function generates queries to create logins based on existing logins. For S
 
 ***@TargetLogin*** *nvarchar(128)* = null, specify the name of the target login, when set to nULL, soure login name will be used
 
-**Example**
+**Examples**
 ``` sql
 select * from z.fn_BuildQueryCopyLogin('sa', 'NewLogin')
 ```
@@ -128,7 +200,7 @@ This function generates queries to grant permission to a login based on the perm
 
 ***@TargetLogin*** *nvarchar(128)*, specify the name of the target login, when sent to NULL, source login name will be used.
 
-**Example**
+**Examples**
 
 ``` sql
 select * from z.fn_BuildQueryCopyLoginPermission('sa', 'NewLogin')
@@ -170,7 +242,7 @@ This function generates queries to replicate the definition of an existing table
 |20000|Indexes|*Can include Primary key, Unique Key, Unique Index, Index, NONCLUSTERED COLUMNSORE, CLUSTERED COLUMNSTORE, PRIMARY XML, SECONDARY_XML_VALUE, SECONDARY_XML_PROPERTY,and SECONDARY_XML_PATH. Each row presents the definition of an index.*|
 |30000|Default|*each row presents the definition of a default constraint.*|
 
-**Example**
+**Examples**
 ``` sql
 -- create object
 if object_id('dbo.test') is not null
@@ -233,7 +305,7 @@ This function generates queries to split existing partition ranges. It's specifi
 |SQL|nvarchar(max)|The generated queries|
 |Date|datetime|Partition boundary values|
 
-**Example**
+**Examples**
 ``` sql
 begin tran
 create partition function PF_Test (datetime) as range left for values ()
@@ -259,7 +331,7 @@ This function generates queries to create trace with Schema z trace framework. I
 |Ordinal|int|The query execution order.|
 |Script|nvarchar(max)|The generated queries|
 
-**Example**
+**Examples**
 ``` sql
 select * from z.fn_BuildQueryCreateTrace(1)
 ```
@@ -312,7 +384,7 @@ This function is used to standardize parameters sent into the function.
 
 ***@EndDate*** *date* = null, Specifies the schedule end date
 
-**Example**
+**Examples**
 ``` sql
 select * 
 from z.fn_CleanseScheduleParameter('Mon', 1, '1st Mon, last Tue, wen','hh', 2, '6:30-18:30', '2025-01-02', '2025-06-30')
@@ -346,7 +418,7 @@ This function decodes a Z sequence, a bigint value encoded with number of second
 |Date|datetime|Datetime part of the z Sequence|
 |Sequence|bigint|integer part of the z Sequence|
 
-**Example**
+**Examples**
 ``` sql
 select s.Seq, d.Date, d.Sequence
 from (select z.fn_GenerateZSequenceID('2001-12-26 13:22:15', 123) Seq) s
@@ -437,7 +509,7 @@ This function converts the SQL Server agent schedule definition into the schedul
 
 ***@active_end_time*** *int*, The time on any day between @active_start_date and @active_end_date to end execution of a job. @active_end_time is int, with a default of 235959, which indicates 11:59:59 P.M. on a 24-hour clock, and must be entered using the form HHmmss.
 
-**Example**
+**Examples**
 ``` sql
 select * 
 from z.fn_FromSQLAgentSchedule(4, 1, 4, 60, 0, 0,20170720,99991231, 0, 235959)
@@ -482,7 +554,7 @@ When a schedule defined in the Schema z format is converted to a SQL Agent job s
 
 ***@ScheduleName*** *varchar(128)*, Specifies the schedule name
 
-**Example**
+**Examples**
 ``` sql
 declare @ScheduleName nvarchar(128)
 select @ScheduleName = name from z.fn_ToSQLAgentSchedule('Daily', 1, null, 'minute', 15, '06:00-18:00', null, null)
@@ -530,7 +602,7 @@ This function reads lines from a string. It utilizes a Comment Table Expression(
 |Ordinal|int|Line Number|
 |Value|nvarchar(max)|Content of the line|
 
-**Example**
+**Examples**
 ``` sql
 select * 
 from z.fn_ReadLinesFromString('
@@ -568,7 +640,7 @@ This function splits a string into rows of substrings based on a specified separ
 |Ordinal|int|Position of the substring|
 |Value|nvarchar(max)|Substring extracted from the input string|
 
-**Example**
+**Examples**
 The following example splits a string using **~~** as the separator:
 ``` sql
 select * 
@@ -605,7 +677,7 @@ This function splits a string into rows of substrings where each substring is a 
 |Ordinal|int|Position of the substring|
 |Value|nvarchar(max)|Substring extracted from the input string|
 
-**Example**
+**Examples**
 ``` sql
 select *
 from z.fn_SplitStringFixedLength('abcdefg', 2)
@@ -678,7 +750,7 @@ This function converts a schedule defined in Schema z format into one or multipl
 
 For detailed information, visit [***z.fn_FromSQLAgentSchedule***](#zfn_FromSQLAgentSchedule)
 
-**Example**
+**Examples**
 ``` sql
 select * 
 from z.fn_ToSQLAgentSchedule('Monthly', 1, 'First Monday, last Friday, 10, 11, 12', 'minute', 15, '06:00-18:00', null, null)
@@ -801,7 +873,7 @@ This procedure uses the PRINT command to output a long string. If the string con
 
 ***@str*** *nvarchar(max)*, input string.
 
-**Example**
+**Examples**
 ``` sql
 declare @str nvarchar(max) = replicate(cast('abc' as varchar(max)), 6000)
 exec z.usp_PrintString @str
@@ -833,7 +905,7 @@ The function [***z.fn_DecodeZSequenceID***](#zfn_DecodeZSequenceID) is used to d
 
 The function ***z.fn_ZSequenceIDToDatetime*** is used to extract datetime from encoded bigint
 
-**Example**
+**Examples**
 ``` sql
 declare @Date datetime = getutcdate(), @Seq bigint = next value for z.SeqGeneralID
 select @Date OriginalDate, @Seq OriginalSequence, i.ID, d.Date, d.Sequence
