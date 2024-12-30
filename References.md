@@ -2,11 +2,11 @@
 
 ## z.fn_GenerateRandomDate
 
-This function generates a random date within a specified date range. The randomnessis determinded by a provided floating-point number bwtween 0 and 1. If the date range is notspecified, the funciton defauls to generating dates witin a range of one year ago to one year in the future.
+This function generates a random date within a specified date range. The randomness is determined by a provided floating-point number between 0 and 1. If the date range is not specified, the function defaults to generating dates within a range of one year ago to one year in the future.
 
 **Arguments**
 
-***@Rand*** *float*, A ramdom number between 0 and 1 used to calculate the random date. 
+***@Rand*** *float*, A random number between 0 and 1 used to calculate the random date. 
 
 ***@DateFrom*** *datetime*, The start date for the range. Default to a year ago if NULL.
 
@@ -26,7 +26,7 @@ select z.fn_GenerateRandomDate(rand(), null, null)
 ```
 
 ## z.fn_GenerateZSequenceID
-This function generates a Schema z encoded Sequence ID based on a givin datetime and sequnce number. The result is a bigint value that encodes both datetime and the sequence number provided.
+This function generates a Schema z encoded Sequence ID based on a given datetime and sequence number. The result is a bigint value that encodes both datetime and the sequence number provided.
 
 **Arguments**
 
@@ -36,8 +36,8 @@ This function generates a Schema z encoded Sequence ID based on a givin datetime
 
 ***Return Data Type: bigint***
 
-**Augorithm**
-The function encodes the sequence ID using the formula. If the sequence number exceeds 268435456 (2^28) for the same second, the encoded sequence ID may produce duplicates. 
+**Algorithm**
+The function encodes the sequence ID using the formula below. If the sequence number exceeds 268435456 (2^28) for the same second, the encoded sequence ID may produce duplicates. 
 
 ``` sql
 DATEDIFF_BIG(second, '1900-01-01', @Date) * 268435456 | @SeqGeneralID
@@ -55,7 +55,7 @@ select z.fn_GenerateZSequenceID('2022-02-02 22:22:22', 1000)
 ```
 
 ## z.fn_GetExpectedName
-This function generates a stadardized name for an object or index based on its attributes. By applying a consistent naming convention, this function ensure that objects or indexes with the same set of attributes are always assigned the same name. It is primarily intended for enforcing naming convention with Schema Z but can be adapted to align with custom conventions.
+This function generates a standardized name for an object or index based on its attributes. By applying a consistent naming convention, this function ensure that objects or indexes with the same set of attributes are always assigned the same name. It is primarily intended for enforcing naming convention with Schema Z but can be adapted to align with custom conventions.
 
 **Arguments**
 
@@ -69,7 +69,7 @@ This function generates a stadardized name for an object or index based on its a
 
 ***@ReferencedSchemaName*** *sysname*, Specifies the schema name of the referenced object for foreign keys.
 
-***@ReferencedObjectName*** *sysname*, Specifies the name of the the refereced object name for foreign keys.
+***@ReferencedObjectName*** *sysname*, Specifies the name of the the referenced object name for foreign keys.
 
 ***Return Data Type: nvarchar(128)***
 
@@ -83,7 +83,7 @@ This function generates a stadardized name for an object or index based on its a
 |CLUSTERED COLUMNSTORE|CCI_SchemaName_ObjectName|Key columns are not specified in the name.|
 |ForeignKey|FK_SchemaName_ObjectName_ReferencedSchemaName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...|Includes referenced schema name when different from the foreign key schema.|
 |ForeignKey|FK_SchemaName_ObjectName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...|Excludes referenced schema name when same as the foreign key schema.|
-|Default|FK_SchemaName_ObjectName_DefaultColumnName...|Only one column should be involved in a default onject.|
+|Default|FK_SchemaName_ObjectName_DefaultColumnName...|Only one column should be involved in a default object.|
 |PRIMARY_XML|IX_XML_PR_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
 |SECONDARY_XML_PATH|IX_XML_P_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
 |SECONDARY_XML_VALUE|IX_XML_V_SchemaName_ObjectName_XMLColumnName|Only one XML column should be involved.|
@@ -102,7 +102,7 @@ IX_z_test_col1_col2
 ```
 
 ## z.fn_GetFullErrorMessage
-This function retrieves and composes a detailed error message from a code execution when an error occurs within the scope of a **TRY...CATCH** block. It is particularly usefull for loggin or debugging purposes, as it consolidates information about the error, including message, serity, state and line number.
+This function retrieves and composes a detailed error message from a code execution when an error occurs within the scope of a **TRY...CATCH** block. It is particularly useful for login or debugging purposes, as it consolidates information about the error, including message, security, state and line number.
 
 **Arguments**
 
@@ -133,9 +133,18 @@ Msg , Level , State , Line
 */
 ```
 
+## z.fn_GetLastCommittedRowVersion
+This function calculates the row version immediately preceding the current minimum active row version , [min_active_rowversion()](https://learn.microsoft.com/en-us/sql/t-sql/functions/min-active-rowversion-transact-sql). It is particularly useful for scenarios requiring precise identification of committed data boundaries, such as ETL processes.
+
+**Arguments**
+
+None
+
+***Return Data Type: binary(8)***
+
 ## z.fn_GetPeriodStart
 
-This function calculates the starting date of a specified period for a given date. It supports various period type, intervals, and optional custom starting date to accommodate flexible date calculation. The function also considers the **@@datefirst** setting for weekly periond
+This function calculates the starting date of a specified period for a given date. It supports various period type, intervals, and optional custom starting date to accommodate flexible date calculation. The function also considers the **@@datefirst** setting for weekly period
 
 **Arguments**
 
@@ -143,17 +152,19 @@ This function calculates the starting date of a specified period for a given dat
 
 ***@Period*** *varchar(20)*, Specifies the period type. Valid options are **Second**, **Minute**, **Hourly**, **Daily**, **Weekly**, **Monthly**, and **Yearly**.
 
-***@Interval*** *int*, Specifies the number of ***@Period***, for example, if ***@Period*** = minute and ***@Interval*** = 5, it returns the start time of the 5 mintue interval.
+***@Interval*** *int*, Specifies the number of ***@Period***, for example, if ***@Period*** = minute and ***@Interval*** = 5, it returns the start time of the 5 minute interval.
 
 ***@StartDate*** *datetime2* = null, Specifies the custom base date to calculate the period. If NULL, it defaults to January 1, 0006 (a Sunday).
 
+***Return Data Type: datetime***
+
 **Behavior**
 
-- **Weekly period**: The funciton adjust calculation of the period start based on the value of **@@datefirst**. This ensures that the returned start date aligns with the specified first day of the week.
-- **Intervals**: The **@Interval** arameter allows for multi-period calculation. For example:
+- **Weekly period**: The function adjust calculation of the period start based on the value of **@@datefirst**. This ensures that the returned start date aligns with the specified first day of the week.
+- **Intervals**: The **@Interval** parameter allows for multi-period calculation. For example:
 	- A 3-month interval(@Period = 'Monthly', @Interval = 1) would return the start date of the quarter.
 	- A 5-minute interval(@Period = 'Minute', @Interval = 5) would return the start of the nearest 5-minute segment.
-- **Custom Start Date**: The optional **@StartDate** parameter is useful for scenarios like fiscal calendar calcuation. For example, to calculate the start of the fiscal quarters if the fisical year begins in April.
+- **Custom Start Date**: The optional **@StartDate** parameter is useful for scenarios like fiscal calendar calculation. For example, to calculate the start of the fiscal quarters if the fiscal year begins in April.
 
 **Examples**
 
@@ -173,6 +184,260 @@ select z.fn_GetPeriodStart('2024-12-26', 'Monthly', 3, '2024-01-01');
 select z.fn_GetPeriodStart('2024-12-26', 'Monthly', 3, '2024-02-01');
 -- Returns: 2024-11-01 (Start of the current quarter based on a 3-month interval)
 ```
+
+## z.fn_GetServiceJobID
+This function retrieves the **SQL Agent Job ID** based on **Schema z** service job name. The naming convention for Schema z job is **z_(DatabaseName)_ServiceJobName**. If the specified SQL Agent Job does not exist, the function returns NULL.
+
+***@Name*** *nvarchar(255)*, Specifies the service job name(Excluding the **z_(DatabaseName)_**).
+
+***Return Data Type: uniqueidentifier***
+
+## z.fn_GetServiceJobName
+This function construct the SQL Agent Job Name using the Schema z service job naming convention. The resulting job name is formatted as **z_(DatabaseName)_ServiceJobName**.
+
+***@Name*** *nvarchar(255)*, Spedifies the service job name(Excluding the **z_(DatabaseName)_**).
+
+***Return Data Type: nvarchar(255)***
+
+## z.fn_GetZSequenceID
+This function generates a Schema z encoded Sequence ID combining current UTC date and time with a specified sequence number. The result is a bigint value that encodes both component.
+
+**Arguments**
+
+***@SeqGeneralID*** *bigint*, Specifies the sequence number to be included in the encoding.
+
+***Return Data Type: bigint**
+
+**Algorithm**
+The function encodes the sequence ID using the formula below. If the sequence number exceeds 268435456 (2^28) for the same second, the encoded sequence ID may produce duplicates. 
+
+``` sql
+DATEDIFF_BIG(second, '1900-01-01', getutcdate()) * 268435456 | @SeqGeneralID
+```
+
+**Examples**
+``` sql
+select z.fn_GetZSequenceID(100) AS EncodedSequenceID;
+-- Returns: Encoded bigint representing the current UTC datetime and sequence number
+```
+``` sql
+select getutcdate() UTCDate, s.Sequence, d.Date, d.Sequence
+from (select z.fn_GetZSequenceID(100) Sequence) s
+	cross apply z.fn_DecodeZSequenceID(s.Sequence) d
+/*
+UTCDate                 Sequence             Date                    Sequence
+----------------------- -------------------- ----------------------- --------------------
+2024-12-30 17:28:13.613 1058862042141687908  2024-12-30 17:28:13.000 100
+
+(1 row affected)
+*/
+```
+## z.fn_IsAmazonRDS
+This function checks whether the current SQL Server is hosted in Amazon RDS.
+
+**Arguments**
+
+None
+
+***Return Data Type: bit**, when 1, SQL Server instance is hosted in Amazon RDS
+
+## z.fn_IsAzureDatabase
+This function checks whether the current SQL Server is an Azure database.
+
+**Arguments**
+
+None
+
+***Return Data Type: bit**, when 1, SQL Server is an Azure database.
+
+## z.fn_IsHostedDatabase
+This function checks whether the current SQL Server is hosted in Amazon RDS or an Azure database.
+
+**Arguments**
+
+None
+
+***Return Data Type: bit**, when 1, SQL Server instance is hosted in Amazon RDS or an Azure database.
+
+## z.fn_IsLinux
+This function checks whether the current SQL Server is hosted in Linux.
+
+**Arguments**
+None
+
+***Return Data Type: bit**, when 1, SQL Server instance is hosted in Linux.
+
+## z.fn_LettersOnly
+This function extracts and returns only the letter characters (A-Z, a-z) from a given string, ignoring any other characters such as numbers, symbols, or spaces.
+
+**Arguments**
+
+***@str*** *varchar(max)*, specifies the string to process.
+
+***Return Data Type: varchar(max)***
+
+**Examples**
+``` sql
+select z.fn_LettersOnly('abc12d3')
+/*
+--------------------
+abcd
+
+(1 row affected)
+*/
+```
+``` sql
+select z.fn_LettersOnly('!@#Hello123World!$');
+/*
+-----------------
+HelloWorld
+
+(1 row affected)
+*/
+```
+
+## z.fn_NumbersOnly
+This function extracts and returns only the number characters (0-9) from a given string, removing any non-numeric characters such as letters, symbols, or spaces.
+
+**Arguments**
+
+***@str*** *varchar(max)*, specifies the string to process.
+
+***Return Data Type: varchar(max)***
+
+**Examples**
+``` sql
+select z.fn_NumbersOnly('abc12d3')
+/*
+--------------------
+123
+
+(1 row affected)
+*/
+```
+``` sql
+select z.fn_NumbersOnly('!@#Hello123World!$');
+/*
+-----------------
+123
+
+(1 row affected)
+*/
+```
+
+# z.fn_ResourceSQLScheduleOperation
+This function provides a constant, 'z.fn_ResourceSQLScheduleOperation', which is used internally as a lock resource identifier for a semaphore in SQL operations.
+
+**Arguments**
+
+None
+
+***Return Data Type: nvarchar(100)*** Always returns constant 'z.fn_ResourceSQLScheduleOperation'
+
+## z.fn_ShouldSkipTrigger
+
+This function determines whether a trigger should skip executing its logic in the current session. It is particularly useful for scenarios such as data migrations, where trigger execution might interfere with the migration process but disabling the trigger is not desired.
+
+The function works in conjunction with the stored procedure **z.usp_SkipTrigger**, allowing dynamic configuration of which triggers to bypass during a session.
+
+- Use **z.usp_SkipTrigger** to specify which triggers or tables should be skipped. The skip configuration is maintained in [session context](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-set-session-context-transact-sql).
+- Within the trigger, use **z.fn_ShouldSkipTrigger(@@procid)** to determine whether or not current trigger code should be ignored.
+- Call the same procedure **z.usp_SkipTrigger** without parameter to clear the configuration.
+
+Triggers leveraging **z.usp_SkipTrigger** must include logic similar to:
+``` sql
+if z.fn_ShouldSkipTrigger(@@PROCID) = 1 return;
+```
+
+
+**Arguments**
+
+**@TriggerID** *int*, Specifies the Object ID of the trigger. Within the trigger code body, it can be retrieved using built-in global variable [@@PROCID](https://learn.microsoft.com/en-us/sql/t-sql/functions/procid-transact-sql).
+
+
+***Return Data Type: bit***, Return 1 if the trigger should skip execution.
+
+**Examples**
+Skip all triggers
+``` sql
+begin try
+exec z.usp_SkipTrigger 'all' -- Skip all triggers that support this logic
+--- Perform data modification
+exec z.usp_SkipTrigger --  clear the session context
+end try
+begin catch
+	exec z.usp_SkipTrigger --  Ensure session context is cleared
+end catch
+```
+Skip all triggers on specific tables
+``` sql
+begin try
+exec z.usp_SkipTrigger @ParentObjectNames = 'Schema.Table1, Schema.Table2' 
+-- Skip all triggers on Table1 and Table2
+--- Perform data modification
+exec z.usp_SkipTrigger --  Clear the session context
+end try
+begin catch
+	exec z.usp_SkipTrigger --  Ensure session context is cleared
+end catch
+```
+Skip individual triggers
+``` sql
+begin try
+exec z.usp_SkipTrigger @TriggerNames = 'Schema.Trigger1, Schema.Trigger2' 
+-- Skip only Trigger1 and Trigger1
+-- Perform data modification
+exec z.usp_SkipTrigger --  Clear the session context
+end try
+begin catch
+	exec z.usp_SkipTrigger -- Ensure session context is cleared
+end catch
+```
+Combine skip options
+``` sql
+begin try
+exec z.usp_SkipTrigger 	@ParentObjectNames = 'Schema.Table1, Schema.Table2', 
+						@TriggerNames = 'Schema.Trigger3' 
+-- Skip all triggers on Table1 and Table 2, and Trigger3
+-- Perform data modification
+exec z.usp_SkipTrigger --  Clear the session context
+end try
+begin catch
+	exec z.usp_SkipTrigger --  Ensure session context is cleared
+end catch
+```
+
+
+
+## z.fn_SQLAgentScheduleTimeToTime
+This function converts a time value from SQL Server Agent Schedule format(an integer) to the time data type.
+
+**Arguments**
+
+***@Time*** *int*, Specifies time in SQL Server Agent schedule time format.
+
+***Return Data Type: time(0)***
+
+**Examples**
+``` sql
+select z.fn_SQLAgentScheduleTimeToTime(1123)
+/*
+----------------
+00:11:23
+
+(1 row affected)
+*/
+```
+
+## z.fn_ZSequenceIDToDatetime
+This function returns the datetime part from an encoded Schema z Sequence ID. It decodes the timestamp from the Schema z sequence ID, which was previously generated by the [***z.fn_GenerateZSequenceID***](#zfn_GenerateZSequenceID) or [***z.fn_GetZSequenceID***](#zfn_GetZSequenceID) function.
+s
+
+**Arguments**
+
+***@SequenceID*** *bigint*, Schema z sequence ID.
+
+***Return Data Type: datetime***
 
 # Functions (Table-Valued)
 
@@ -224,7 +489,7 @@ This function generates queries to replicate the definition of an existing table
 - When set to *'File Group Name'*, the target table will be created on the specified file group.
 - when set to 'PartitionSchemeName(FieldName)', the target table will be created on the specified partition scheme
 
-***@CopyIdentity*** *bit*, specify whether or not keep the idenetity defintion from the source table:
+***@CopyIdentity*** *bit*, specify whether or not keep the identity definition from the source table:
 - When set to *1*, the identity definition from the source tale will be preserved in the target table.
 - when set to *0*, the identity definition will not be copied to the target table.
 
@@ -278,24 +543,24 @@ This function generates queries to split existing partition ranges. It's specifi
 
 **Arguments**
 
-***@ObjectName*** *nvarchar(300)* = null, The name of the partitioned table. This parameter allows function to identify associated partition function. If it's NULL, the ***@PartitionFunctionName*** must be provided. Both  ***@ObjectName*** and ***@PartitionFunctionName*** cann not be NULL at the same time. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
+***@ObjectName*** *nvarchar(300)* = null, The name of the partitioned table. This parameter allows function to identify associated partition function. If it's NULL, the ***@PartitionFunctionName*** must be provided. Both  ***@ObjectName*** and ***@PartitionFunctionName*** cannot be NULL at the same time. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
 
-***@PartitionFunctionName*** *nvarchar(128)* = null, The name of the partition funciton, If it's NULL, ***@ObjectName*** will be used to determine the partition function. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
+***@PartitionFunctionName*** *nvarchar(128)* = null, The name of the partition function, If it's NULL, ***@ObjectName*** will be used to determine the partition function. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
 
 ***@PartitionRangeType*** *varchar(30)* = 'Monthly', Specify the type of the partition range. Valid options include Minute, Hourly, Daily, Weekly, Monthly, and Yearly.
 
-***@PartitionRangeTypeInterval*** *int* = 1, Works in conjunction with ***@PartitioinRangeType*** to define the duration of data in each partition range. For example, when ***@PartitionRangeType*** is set to 'Hourly' and ***@PartitionRangeTypeInterval*** is 4, each partition will present 4 hours of data.
+***@PartitionRangeTypeInterval*** *int* = 1, Works in conjunction with ***@PartitionRangeType*** to define the duration of data in each partition range. For example, when ***@PartitionRangeType*** is set to 'Hourly' and ***@PartitionRangeTypeInterval*** is 4, each partition will present 4 hours of data.
 
 ***@DateFrom*** *datetime* = null, Specifies the start date for creating partitions. When this parameter is NULL, the current server datetime will be used as the default value.
 
-***@DateTo*** *datetime* = null, Specifies the end date for creating partitions. When this parameter is null, number of partions specified in ***@NumberOfPartitions*** will be created. If a value is provided, partitions will be created based on the this date range, overriding the value specified in ***@NumberOfPartitions***.
+***@DateTo*** *datetime* = null, Specifies the end date for creating partitions. When this parameter is null, number of partitions specified in ***@NumberOfPartitions*** will be created. If a value is provided, partitions will be created based on the this date range, overriding the value specified in ***@NumberOfPartitions***.
 
 ***@NumberOfPartitions*** *int* = 3,  Specify number of partitions to be created. 
-- If this value is positive, the partition will be created sarting from ***@DateFrom*** and moving forward. 
-- If this value is negative, the partition will be created starting from ***@DateFrom*** and moving backword. 
+- If this value is positive, the partition will be created starting from ***@DateFrom*** and moving forward. 
+- If this value is negative, the partition will be created starting from ***@DateFrom*** and moving backward. 
 - if both ***@DateFrom*** and ***@DateTo*** are specified, this parameter will be ignored.
 
-***@FileGroup*** *nvarchar(128)* = null, specify the filegroup to be used for next partition. if set to NULL, 'Default' or '[Default]', the default filegroup will be used.
+***@FileGroup*** *nvarchar(128)* = null, specify the file group to be used for next partition. if set to NULL, 'Default' or '[Default]', the default file group will be used.
 
 **Result Set**
 
@@ -348,15 +613,15 @@ This function generates queries to create partitons or swap out partitions in ta
 
 ***@PartitionRangeType*** *varchar(20)*, Specify the type of the partition range. Valid options include Minute, Hourly, Daily, Weekly, Monthly, and Yearly.
 
-***@PartitionRangeTypeInterval*** *int*, Works in conjunction with ***@PartitioinRangeType*** to define the duration of data in each partition range. For example, when ***@PartitionRangeType*** is set to 'Hourly' and ***@PartitionRangeTypeInterval*** is 4, each partition will present 4 hours of data.
+***@PartitionRangeTypeInterval*** *int*, Works in conjunction with ***@PartitionRangeType*** to define the duration of data in each partition range. For example, when ***@PartitionRangeType*** is set to 'Hourly' and ***@PartitionRangeTypeInterval*** is 4, each partition will present 4 hours of data.
 
 ***@ForwardedPartitionCount*** *int*, Specifies number of partitions will be created from ***@Today***.
 
-***@NextPartitionFileGroup*** *nvarchar(128)*, specify the filegroup to be used for next partition. if set to NULL, 'Default' or '[Default]', the default filegroup will be used.
+***@NextPartitionFileGroup*** *nvarchar(128)*, specify the file group to be used for next partition. if set to NULL, 'Default' or '[Default]', the default file group will be used.
 
 ***@PartitionsToKeep*** *int*, Specifies the number of partition to retain up to ***@Today***. The partitions older than this will be swapped out as tables with format *SourceSchema.SourceTableName_Partition_yyyyMMddHHmm*.
 
-***@ArchivedSwappedPartitions*** *bit*, Specify whether or not the swapped-out partition should be kept in the database. If set to 0, the swapped-out parttion will be removed.
+***@ArchivedSwappedPartitions*** *bit*, Specify whether or not the swapped-out partition should be kept in the database. If set to 0, the swapped-out partition will be removed.
 
 ***@Today*** *datetime* = null, Specifies the date of today. If NULL, current server datetime will be used by default.
 
@@ -366,13 +631,13 @@ This function is used to standardize parameters sent into the function.
 
 **Arguments**
 
-***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequence. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
+***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequency. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
 
 ***@Interval*** *int* = 1,  Specifies internal for the schedule
 
-***@ByDay*** varchar(8000) = null, specifies days when ***@Frenquency*** is set to Weekly or Monthly. 
+***@ByDay*** varchar(8000) = null, specifies days when ***@Frequency*** is set to Weekly or Monthly. 
 - For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
-- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wendesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
+- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
 
 ***@IntradayFrequency*** *varchar(20)* = 'Second', Specifies the intraday frequency, valid options include hourly, minute, second, Specific.
 
@@ -406,7 +671,7 @@ from z.fn_CleanseScheduleParameter('Mon', 1, '1st Mon, last Tue, wen','hh', 2, '
 
 ## z.fn_DecodeZSequenceID
 
-This function decodes a Z sequence, a bigint value encoded with number of seconds since January 1, 1900 and a sequence part, into its respective datetime and sequence componets.
+This function decodes a Z sequence, a bigint value encoded with number of seconds since January 1, 1900 and a sequence part, into its respective datetime and sequence components.
 
 **Arguments**
 
@@ -436,7 +701,7 @@ This function converts the SQL Server agent schedule definition into the schedul
 
 **Arguments**
 
- The defintion of the parameter can also be found here [sp_add_schedule](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-add-schedule-transact-sql).
+ The definition of the parameter can also be found here [sp_add_schedule](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-add-schedule-transact-sql).
 
 ***@freq_type*** *int*, A value indicating when a job is to be executed. @freq_type is int, with a default of 0, and can be one of these values.
 |Value|Description|
@@ -546,11 +811,11 @@ This function extracts referenced objects and columns from an execution plan.
 |ColumnName|nvarchar(4000)|Name of the column referenced in the execution plan.|
 
 ## z.fn_ParseScheduleName
-This function extracts the Schema Z job schedule defintion from a schedule name that was generated when converting a schedule from the Schema z format to a SQL Agent job schedule definition.
+This function extracts the Schema Z job schedule definition from a schedule name that was generated when converting a schedule from the Schema z format to a SQL Agent job schedule definition.
 
-When a schedule defined in the Schema z format is converted to a SQL Agent job schedule, a schedule name is automatically generated. This funciton parses the generated name to extract and reconstruct the orginal Schema z job schedule definition.
+When a schedule defined in the Schema z format is converted to a SQL Agent job schedule, a schedule name is automatically generated. This function parses the generated name to extract and reconstruct the original Schema z job schedule definition.
 
-**Agumanet**
+**Argument**
 
 ***@ScheduleName*** *varchar(128)*, Specifies the schedule name
 
@@ -590,7 +855,7 @@ ScheduleID                           Frequency Interval    ByDay  IntradayFreque
 |Description|varchar(8000)|'every day every 15 minutes between 06:00:00 and 18:00:00'|
 
 ## z.fn_ReadLinesFromString
-This function reads lines from a string. It utilizes a Comment Table Expression(CTE) to implement a loop for line extraction. If the input string contrains more than 100 lines, the **MaxRecursion** option must be specified.
+This function reads lines from a string. It utilizes a Comment Table Expression(CTE) to implement a loop for line extraction. If the input string contains more than 100 lines, the **MaxRecursion** option must be specified.
 
 **Arguments**
 
@@ -718,9 +983,9 @@ This function converts a schedule defined in Schema z format into one or multipl
 
 ***@Interval*** *int* = 1,  Specifies internal for the schedule
 
-***@ByDay*** varchar(8000) = null, specifies days when ***@Frenquency*** is set to Weekly or Monthly. 
+***@ByDay*** varchar(8000) = null, specifies days when ***@Frequency*** is set to Weekly or Monthly. 
 - For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
-- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wendesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
+- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
 
 ***@IntradayFrequency*** *varchar(20)* = 'Second', Specifies the intraday frequency, valid options include hourly, minute, second, Specific.
 
@@ -736,7 +1001,7 @@ This function converts a schedule defined in Schema z format into one or multipl
 
 |Field Name|Data Type|Description|
 |---|---|---|
-|Name|varchar(128)|The schedule name, encoded with other returned fields. This allows resuse of an existing SQL Server Agent schedule for multiple Schema z schedule, avoiding duplication.|
+|Name|varchar(128)|The schedule name, encoded with other returned fields. This allows reuse of an existing SQL Server Agent schedule for multiple Schema z schedule, avoiding duplication.|
 |freq_type|int|A value indicating when a job is to be executed. @freq_type is int, with a default of 0, and can be one of these values.|
 |freq_interval|int|The days that a job is executed. freq_interval is int, with a default of 1, and depends on the value of freq_type.|
 |freq_subday_type|int|The units for freq_subday_interval. @freq_subday_type is int, with a default of 0, and can be one of these values.|
@@ -897,13 +1162,13 @@ This is a sequence object with a minimum value of 1 and a maximum value of 268,4
 
 In Schema z, bigint can be encoded using combinationof the date and a sequence number. The date is represented as a bigint value indicating the number of seconds since January 1, 1900. By multiplying the number of seconds by 268,435,456 and add the sequence number, a unique ID is generated. As long as the total number of IDs generated remains below 268,435,456, duplication iwll not occur.
 
-The function ***z.fn_GenerateZSequenceID*** is designed to generate a unique sequence ID with a given datetime.
+The function [***z.fn_GenerateZSequenceID***](#zfn_GenerateZSequenceID) is designed to generate a unique sequence ID with a given datetime.
 
-The function ***z.fn_GetZSequenceID*** is designed to generate a unique sequece ID with current UTC datetime.
+The function [***z.fn_GetZSequenceID***](#zfn_GetZSequenceID) is designed to generate a unique sequece ID with current UTC datetime.
 
 The function [***z.fn_DecodeZSequenceID***](#zfn_DecodeZSequenceID) is used to decode a datetime encoded bigint back to datetime and sequence number.
 
-The function ***z.fn_ZSequenceIDToDatetime*** is used to extract datetime from encoded bigint
+The function [***z.fn_ZSequenceIDToDatetime***](#zfn_ZSequenceIDToDatetime) is used to extract datetime from encoded bigint
 
 **Examples**
 ``` sql
