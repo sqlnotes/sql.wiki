@@ -75,29 +75,29 @@ This function generates a standardized name for an object or index based on its 
 
 **Schema z naming convention**
 
-**Index**: ***IX_SchemaName_ObjectName_IndexCol1_IndexCol2...***, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
+**Index**: `IX_SchemaName_ObjectName_IndexCol1_IndexCol2...`, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
 
-**UniqueKey**: ***UQ_SchemaName_ObjectName_KeyCol1_KeyCol2...***, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
+**UniqueKey**: `UQ_SchemaName_ObjectName_KeyCol1_KeyCol2...`, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
 
-**PrimaryKey**: ***PK_SchemaName_ObjectName***, Key columns are not specified in the name.
+**PrimaryKey**: `PK_SchemaName_ObjectName`, Key columns are not specified in the name.
 
-**NONCLUSTERED COLUMNSTORE**: ***NCI_SchemaName_ObjectName***, Key columns are not specified in the name.
+**NONCLUSTERED COLUMNSTORE**: `NCI_SchemaName_ObjectName`, Key columns are not specified in the name.
 
-**CLUSTERED COLUMNSTORE**: ***CCI_SchemaName_ObjectName***, Key columns are not specified in the name.
+**CLUSTERED COLUMNSTORE**: `CCI_SchemaName_ObjectName`, Key columns are not specified in the name.
 
-**ForeignKey**: ***FK_SchemaName_ObjectName_ReferencedSchemaName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...***, Includes referenced schema name when different from the foreign key schema.
+**ForeignKey**: `FK_SchemaName_ObjectName_ReferencedSchemaName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...`, Includes referenced schema name when different from the foreign key schema.
 
-**ForeignKey**: ***FK_SchemaName_ObjectName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...***, Excludes referenced schema name when same as the foreign key schema.
+**ForeignKey**: `FK_SchemaName_ObjectName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...`, Excludes referenced schema name when same as the foreign key schema.
 
-**Default**, ***FK_SchemaName_ObjectName_DefaultColumnName...***, Only one column should be involved in a default object.
+**Default**, `FK_SchemaName_ObjectName_DefaultColumnName...`, Only one column should be involved in a default object.
 
-**PRIMARY_XML**, ***IX_XML_PR_SchemaName_ObjectName_XMLColumnName***, Only one XML column should be involved.
+**PRIMARY_XML**, `IX_XML_PR_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
 
-**SECONDARY_XML_PATH**: ***IX_XML_P_SchemaName_ObjectName_XMLColumnName***, ***Only one XML column should be involved.
+**SECONDARY_XML_PATH**: `IX_XML_P_SchemaName_ObjectName_XMLColumnName`, `Only one XML column should be involved.
 
-**SECONDARY_XML_VALUE**: ***IX_XML_V_SchemaName_ObjectName_XMLColumnName***, Only one XML column should be involved.
+**SECONDARY_XML_VALUE**: `IX_XML_V_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
 
-**SECONDARY_XML_PROPERTY**: ***IX_XML_R_SchemaName_ObjectName_XMLColumnName***, Only one XML column should be involved.
+**SECONDARY_XML_PROPERTY**: `IX_XML_R_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
 
 **Examples**
 ``` sql
