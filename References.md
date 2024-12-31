@@ -75,29 +75,29 @@ This function generates a standardized name for an object or index based on its 
 
 **Schema z naming convention**
 
-**Index**: `IX_SchemaName_ObjectName_IndexCol1_IndexCol2...`, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
+***Index***: `IX_SchemaName_ObjectName_IndexCol1_IndexCol2...`, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
 
-**UniqueKey**: `UQ_SchemaName_ObjectName_KeyCol1_KeyCol2...`, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
+***UniqueKey***: `UQ_SchemaName_ObjectName_KeyCol1_KeyCol2...`, Excludes included columns and filter conditions. Avoid duplicate index keys with different included columns or filters.
 
-**PrimaryKey**: `PK_SchemaName_ObjectName`, Key columns are not specified in the name.
+***PrimaryKey***: `PK_SchemaName_ObjectName`, Key columns are not specified in the name.
 
-**NONCLUSTERED COLUMNSTORE**: `NCI_SchemaName_ObjectName`, Key columns are not specified in the name.
+***NONCLUSTERED COLUMNSTORE***: `NCI_SchemaName_ObjectName`, Key columns are not specified in the name.
 
-**CLUSTERED COLUMNSTORE**: `CCI_SchemaName_ObjectName`, Key columns are not specified in the name.
+***CLUSTERED COLUMNSTORE***: `CCI_SchemaName_ObjectName`, Key columns are not specified in the name.
 
-**ForeignKey**: `FK_SchemaName_ObjectName_ReferencedSchemaName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...`, Includes referenced schema name when different from the foreign key schema.
+***ForeignKey***: `FK_SchemaName_ObjectName_ReferencedSchemaName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...`, Includes referenced schema name when different from the foreign key schema.
 
-**ForeignKey**: `FK_SchemaName_ObjectName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...`, Excludes referenced schema name when same as the foreign key schema.
+***ForeignKey***: `FK_SchemaName_ObjectName_ReferencedObjectName_ReferencingCol1_ReferencingCol2...`, Excludes referenced schema name when same as the foreign key schema.
 
-**Default**, `FK_SchemaName_ObjectName_DefaultColumnName...`, Only one column should be involved in a default object.
+***Default***, `FK_SchemaName_ObjectName_DefaultColumnName...`, Only one column should be involved in a default object.
 
-**PRIMARY_XML**, `IX_XML_PR_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
+***PRIMARY_XML***, `IX_XML_PR_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
 
-**SECONDARY_XML_PATH**: `IX_XML_P_SchemaName_ObjectName_XMLColumnName`, `Only one XML column should be involved.
+***SECONDARY_XML_PATH***: `IX_XML_P_SchemaName_ObjectName_XMLColumnName`, `Only one XML column should be involved.
 
-**SECONDARY_XML_VALUE**: `IX_XML_V_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
+***SECONDARY_XML_VALUE***: `IX_XML_V_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
 
-**SECONDARY_XML_PROPERTY**: `IX_XML_R_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
+***SECONDARY_XML_PROPERTY***: `IX_XML_R_SchemaName_ObjectName_XMLColumnName`, Only one XML column should be involved.
 
 **Examples**
 ``` sql
@@ -551,6 +551,8 @@ select * from z.fn_BuildQueryCopyUserPermission('dbo', 'NewUser')
 
 This function generates queries to split existing partition ranges. It's specifically designed for datetime related partition functions.Schema z partition utilize a combination of number of seconds since January 1, 1900 and a sequence number. This approach is fully supported.
 
+This function is internally called by procedure [***z.usp_CreatePartitionForDateRange**](#zusp_CreatePartitionForDateRange)
+
 **Arguments**
 
 ***@ObjectName*** *nvarchar(300)* = null, The name of the partitioned table. This parameter allows function to identify associated partition function. If it's NULL, the ***@PartitionFunctionName*** must be provided. Both  ***@ObjectName*** and ***@PartitionFunctionName*** cannot be NULL at the same time. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
@@ -635,6 +637,12 @@ This function generates queries to create partitons or swap out partitions in ta
 
 ***@Today*** *datetime* = null, Specifies the date of today. If NULL, current server datetime will be used by default.
 
+**References**
+
+[z.PartitionedTableDataRetention](#zPartitionedTableDataRetention)
+
+[z.usp_ForcePartitionRetentionPolicy](#zusp_ForcePartitionRetentionPolicy)
+
 ## z.fn_CleanseScheduleParameter ##
 
 This function is used to standardize parameters sent into the function.
@@ -643,7 +651,7 @@ This function is used to standardize parameters sent into the function.
 
 ***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequency. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
 
-***@Interval*** *int* = 1,  Specifies internal for the schedule
+***@Interval*** *int* = 1,  Specifies interval for the schedule
 
 ***@ByDay*** varchar(8000) = null, specifies days when ***@Frequency*** is set to Weekly or Monthly. 
 - For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
@@ -987,11 +995,13 @@ This function extract datetime value from a **sql_variant** input. It's particul
 ## z.fn_ToSQLAgentSchedule
 This function converts a schedule defined in Schema z format into one or multiple equivalent SQL Server Agent schedules.
 
+It's internally invoked by procedure [***z.usp_CreateSchedule***](#zusp_CreateSchedule)
+
 **Arguments**
 
-***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequence. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
+***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequency. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
 
-***@Interval*** *int* = 1,  Specifies internal for the schedule
+***@Interval*** *int* = 1,  Specifies interval for the schedule
 
 ***@ByDay*** varchar(8000) = null, specifies days when ***@Frequency*** is set to Weekly or Monthly. 
 - For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
@@ -1141,6 +1151,124 @@ This procedure creates database snapshot for a specified source database.
 ## z.usp_CreateDatabaseUpdateLog
 This procedure is created by deployment program **install.ps1**. It's used internally to populated deployment related infromation into the database.
 
+## z.usp_CreatePartitionForDateRange
+This procedure creates new partitions for a specific date range if they do not already exist. Internally, it invokes function [***z.fn_BuildQueryCreatePartitionForDateRange***](#zfn_BuildQueryCreatePartitionForDateRange) to generate the necessary queries and execute them to create the required partitions.
+
+**Arguments**
+
+***@ObjectName*** *nvarchar(300)* = null, The name of the partitioned table. This parameter allows function to identify associated partition function. If it's NULL, the ***@PartitionFunctionName*** must be provided. Both  ***@ObjectName*** and ***@PartitionFunctionName*** cannot be NULL at the same time. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
+
+***@PartitionFunctionName*** *nvarchar(128)* = null, The name of the partition function, If it's NULL, ***@ObjectName*** will be used to determine the partition function. If both parameters are provided, parameter ***@PartitionFunctionName*** will take precedence.
+
+***@PartitionRangeType*** *varchar(30)* = 'Monthly', Specify the type of the partition range. Valid options include Minute, Hourly, Daily, Weekly, Monthly, and Yearly.
+
+***@PartitionRangeTypeInterval*** *int* = 1, Works in conjunction with ***@PartitionRangeType*** to define the duration of data in each partition range. For example, when ***@PartitionRangeType*** is set to 'Hourly' and ***@PartitionRangeTypeInterval*** is 4, each partition will present 4 hours of data.
+
+***@DateFrom*** *datetime* = null, Specifies the start date for creating partitions. When this parameter is NULL, the current server datetime will be used as the default value.
+
+***@DateTo*** *datetime* = null, Specifies the end date for creating partitions. When this parameter is null, number of partitions specified in ***@NumberOfPartitions*** will be created. If a value is provided, partitions will be created based on the this date range, overriding the value specified in ***@NumberOfPartitions***.
+
+***@NumberOfPartitions*** *int* = 3,  Specify number of partitions to be created. 
+- If this value is positive, the partition will be created starting from ***@DateFrom*** and moving forward. 
+- If this value is negative, the partition will be created starting from ***@DateFrom*** and moving backward. 
+- if both ***@DateFrom*** and ***@DateTo*** are specified, this parameter will be ignored.
+
+***@FileGroup*** *nvarchar(128)* = null, specify the file group to be used for next partition. if set to NULL, 'Default' or '[Default]', the default file group will be used.
+
+## z.usp_CreateSchedule
+This procedure creates SQL Agent job schedules based on a Schema z schedule definition. It invokes function [***z.fn_ToSQLAgentSchedule***](#zfn_ToSQLAgentSchedule) to generate the necessary queries and executes them to create schedules in SQL Agent. It will not create duplicated SQL Agent Schedule if already exists.
+
+**Arguments**
+
+***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequency. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
+
+***@Interval*** *int* = 1,  Specifies interval for the schedule
+
+***@ByDay*** varchar(8000) = null, specifies days when ***@Frequency*** is set to Weekly or Monthly. 
+- For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
+- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
+
+***@IntradayFrequency*** *varchar(20)* = 'Second', Specifies the intraday frequency, valid options include hourly, minute, second, Specific.
+
+***@IntradayInterval*** *int* = 10, Specifies intraday interval.
+
+***@ByTime*** *varchar(8000)* = '00:00', Specifies execution time(s) within a day. Multiple times can be provided, such as '12:30, 18:45'. It can present ranges, such as '16:40-3:50, 4:20-8:50'
+
+***@StartDate*** *date* = null, Specifies the schedule start date
+
+***@EndDate*** *date* = null, Specifies the schedule end date
+
+***@ScheduleNames*** *varchar(max)* = null output, Output the names of SQL Agent schedules separated by comma.
+
+**Example**
+``` sql
+begin tran
+declare @ScheduleNames varchar(max)
+exec z.usp_CreateSchedule	@Frequency = 'Monthly', @Interval = 1,
+							@ByDay = 'First Monday, last Friday, 10, 11, 12',
+							@IntradayFrequency = 'Minute',
+							@IntradayInterval = 15,
+							@ByTime = '06:00-18:00',
+							@ScheduleNames = @ScheduleNames output
+select s.*
+from z.fn_SplitString(@ScheduleNames, ',') z
+	inner join msdb..sysschedules s on s.name = z.Value
+rollback
+```
+![Example Image z.usp_CreateSchedule](./images/references/usp_CreateSchedule.png)
+
+## z.usp_CreateServiceJob
+This procedure creates a service job that currently supports database status checking and only one job step. The service job will execute a specified command and can optionally delete itself after execution.
+
+**Arguments**
+
+***@Name*** *nvarchar(255)*, Name of the service job. Internally, it calls function [***z.fn_GetServiceJobName***](#zfn_GetServiceJobName) to generate the SQL Agent Job name `z_(DatabaseName)_ServiceName`
+
+***@Command*** *nvarchar(max)*, Specifies the command to execute as part of the job step.
+
+***@Description*** *nvarchar(max)* = null, Specify a description of the job, defaults to NULL.
+
+***@Frequency*** *varchar(20)* = 'Daily', Specifies day frequency. Valid options include Monthly, Weekly, Daily, Agent Start, idle, Specific.
+
+***@Interval*** *int* = 1,  Specifies interval for the schedule
+
+***@ByDay*** varchar(8000) = null, specifies days when ***@Frequency*** is set to Weekly or Monthly. 
+- For Weekly, valid options include Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday or combinations(e.g., 'Monday and Tuesday', or 'Mon, Tue').
+- For Monthly, it can be First, Second, Third, Fourth, and Last followed by Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday, Weekday, Weekend, or specific days from 1 to 31. For instance 'First Monday and last saturday' or '1,2,3,4,5'
+
+***@IntradayFrequency*** *varchar(20)* = 'Second', Specifies the intraday frequency, valid options include hourly, minute, second, Specific.
+
+***@IntradayInterval*** *int* = 10, Specifies intraday interval.
+
+***@ByTime*** *varchar(8000)* = '00:00', Specifies execution time(s) within a day. Multiple times can be provided, such as '12:30, 18:45'. It can present ranges, such as '16:40-3:50, 4:20-8:50'
+
+***@StartDate*** *date* = null, Specifies the schedule start date
+
+***@EndDate*** *date* = null, Specifies the schedule end date
+
+***@DeleteAfterExecution*** *bit* = 0, When set to 1, job will be removed after execution.
+
+***@CategoryName*** *nvarchar(50)* = 'Schema z Jobs' Specifies the category which the job will be placed in SQL Server Agent. In Amazon RDS, this parameter is ignored.
+
+**Example**
+Create a job to run command every 10 seconds
+``` sql
+begin tran
+declare @JobName nvarchar(200) = z.fn_GetServiceJobName('MyTest')
+exec z.usp_CreateServiceJob 'MyTest', 'select 1'
+exec msdb..sp_help_job @job_name = @JobName
+rollback
+```
+![Example Image z.usp_CreateServiceJob](./images/references/usp_CreateServiceJob.png)
+
+## z.usp_ForcePartitionRetentionPolicy
+
+**Reference**
+
+[z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy) 
+
+[z.PartitionedTableDataRetention](#zPartitionedTableDataRetention)
+
 ## z.usp_PrintString
 This procedure uses the PRINT command to output a long string. If the string contains multiple lines, it is printed line by line. For lines exceeding 4000 characters, the procedure prints 4000 characters at a time.
 
@@ -1197,5 +1325,58 @@ OriginalDate            OriginalSequence     ID                   Date          
 ```
 
 # Tables
+
+## z.PartitionedTableDataRetention
+
+This table defines partition retention policy for each partition function. The procedure [***z.usp_ForcePartitionRetentionPolicy***](#zusp_ForcePartitionRetentionPolicy) reads the configurations from this table to manage partiton creation and swapping. 
+
+- **Multiple Tables Sharing a Partition Funciton**: If a partition function is associated with multiple tables, the retention policy is appled to all tables using that partition functioin during partition swaps.
+- **Swapped Partition Naming Convention**: Swapped out partitions follow the naming convention: *SourceSchema.SourceTableName_Partition_yyyyMMddHHmm*. 
+- **Retention Control**: 
+	- When `ArchivedSwappedPartitions` is set to `0`, swapped-out partitions will be removed.
+	- If set to 1, swapped-out partitioins are retained.	
+- **Restrictions**: All the indexes must be aligned and reside on the same file group.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|PartitionFunctionName|nvarchar(128) not null, PK|Name of the partition funciton|
+|PartitionRangeType|varchar(20) not null|Type of parition range, valid options: Minute, Hourly, Daily, Weekly, Monthly, and Yearly|
+|PartitionRangeTypeInterval|int not null|Interval for specified partition range type|
+|ForwardedPartitionCount|int not null|Number of future partitions to create after today's date|
+|NextPartitionFileGroup|nvarchar(128) not null|File group to which the new partitions should be added|
+|PartitionsToKeep|int not null|Number of old partition to retain|
+|ArchivedSwappedPartitions|bit|Indicates whether swapped-out partitions are archived(`1`) or removed(`0`) |
+
+**Reference***
+
+[z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy)
+
+[z.usp_ForcePartitionRetentionPolicy](#zusp_ForcePartitionRetentionPolicy)
+
+## z.Trace
+
+This table stores the information about the trace created by Schema z trace framework.
+
+
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|TraceID|int not null, PK|Trace ID|
+|Name|nvarchar(128) not null| Name of the trace|
+|Description|nvarchar(max)|Additional user information|
+|CreationDate|datetime not null|Date and time when trace is created|
+|ModificationDate|datetime not null|Last modification date|
+|ReceivingTable|nvarchar(128) not null|Name of the table that stores the trace data. This table does not need to be created in advance. procedure **z.usp_TraceCollectAndClose** will create it on partition scheme **PS_SchemaZPartitionGeneric** when it does not exists.|
+|CreatorSessionID|int not null|Session ID of the session that created the trace|
+
+# z.TraceTrigger
+
+This table defines the mapping between trace events and the procedures to be executed when those events are triggered. It is part of the Schema z trace framework.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|TraceID|int not null, PK|Trace ID|
+|EventName|varchar(128) not null, PK|Name of the event that triggers the executiono of a procedure. |
+|ProcedureName|nvarchar(128) not null|Name of the procedure to be executed when event occurs.|
 
 # Views
