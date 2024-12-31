@@ -111,6 +111,10 @@ IX_z_test_col1_col2
 */
 ```
 
+**Related Topics**
+
+[z.usp_ForceNamingConvention](#zusp_ForceNamingConvention)
+
 ## z.fn_GetFullErrorMessage
 This function retrieves and composes a detailed error message from a code execution when an error occurs within the scope of a **TRY...CATCH** block. It is particularly useful for login or debugging purposes, as it consolidates information about the error, including message, security, state and line number.
 
@@ -202,12 +206,28 @@ This function retrieves the **SQL Agent Job ID** based on **Schema z** service j
 
 ***Return Data Type: uniqueidentifier***
 
+**Related Topics**
+
+[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
+
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
+
 ## z.fn_GetServiceJobName
 This function construct the SQL Agent Job Name using the Schema z service job naming convention. The resulting job name is formatted as **z_(DatabaseName)_ServiceJobName**.
 
 ***@Name*** *nvarchar(255)*, Spedifies the service job name(Excluding the **z_(DatabaseName)_**).
 
 ***Return Data Type: nvarchar(255)***
+
+**Related Topics**
+
+[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
+
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
+
+[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
 
 ## z.fn_GetZSequenceID
 This function generates a Schema z encoded Sequence ID combining current UTC date and time with a specified sequence number. The result is a bigint value that encodes both component.
@@ -637,7 +657,7 @@ This function generates queries to create partitons or swap out partitions in ta
 
 ***@Today*** *datetime* = null, Specifies the date of today. If NULL, current server datetime will be used by default.
 
-**References**
+**Related Topics**
 
 [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention)
 
@@ -1261,6 +1281,14 @@ rollback
 ```
 ![Example Image z.usp_CreateServiceJob](./images/references/usp_CreateServiceJob.png)
 
+**Related Topics**
+
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
+
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
+
 ## z.usp_DataInitialization_PartitionedTableDataRetention
 This procedure initializes data for table [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention). It is invoked by procedure [z.usp_DataInitializationMaster](#zusp_DataInitializationMaster). 
 
@@ -1313,6 +1341,131 @@ update set  t.[name]= s.[name], t.[principal_id]= s.[principal_id], t.[schema_id
 */
 
 ```
+## z.usp_DataInitializationMaster
+This procedure orchestrates the data initialization process by executing all procedures within the z schema whose names start with  `usp_DataInitialization` in alphabetical order. The procedure z.usp_DataInitializationMaster itself and [z.usp_DataInitializationHelper](#zusp_DataInitializationHelper) are explicitly excluded from being called.
+
+**Arguments**
+
+None
+
+## z.usp_DisableServiceJob
+This procedure disables a Schema z serivce job.
+
+**Arguments**
+
+***@Name*** *nvarchar(255)*, Specifies the name of Schema z service job
+
+**Related Topics**
+
+[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
+
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
+
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+## z.usp_DropAllLocalTempTables
+This procedure drops all the local temp tables in the current session, ensuring a clean state for subsequnt operations.
+
+**Arguments**
+
+None
+
+**Examples**
+``` sql
+exec z.usp_DropAllLocalTempTables
+
+select object_id('tempdb..#t') BeforeTableCreation
+
+if object_id('tempdb..#t') is null
+begin
+	create table #t(id int)
+end
+
+select object_id('tempdb..#t') AfterTableCreation
+
+exec z.usp_DropAllLocalTempTables
+
+select object_id('tempdb..#t') [After z.usp_DropAllLocalTempTables execution]
+
+/*
+BeforeTableCreation
+-------------------
+NULL
+
+(1 row affected)
+
+AfterTableCreation
+------------------
+-1167757845
+
+(1 row affected)
+
+After z.usp_DropAllLocalTempTables execution
+--------------------------------------------
+NULL
+
+(1 row affected)
+*/
+```
+
+## z.usp_DropObject
+
+This procedure drops a specified object existing in system view `sys.objects`. If object does not exist, no error will return.
+
+**Arguments**
+
+***@ObjectName*** *nvarchar(512)* = null, the name of the object to be dropped. It should be constructed as `[SchemaName].[TableName]`.
+
+**Examples**
+``` sql
+exec z.usp_DropObject 'z.test'
+select object_id('z.test') BeforeTableCreation
+create table z.test(id int)
+select object_id('z.test') AfterTableCreation
+exec z.usp_DropObject 'z.test'
+select object_id('z.test') [After z.usp_DropObject execution]
+
+/*
+BeforeTableCreation
+-------------------
+NULL
+
+(1 row affected)
+
+AfterTableCreation
+------------------
+1442104178
+
+(1 row affected)
+
+After z.usp_DropObject execution
+--------------------------------
+NULL
+
+(1 row affected)
+
+*/
+```
+
+## z.usp_FixOrphanUser
+This procedure resolves orphaned database users by linking them to SQL Server logins based on their names when they are not already linked by SID.
+
+**Arguments**
+
+***@UserName*** *nvarchar(128)* = null, Specifies the name of the orphan user to fix. If `NULL`, procedure attempts to fix all the orphaned users in the database.
+
+## z.usp_ForceNamingConvention
+This procedure enforces a standardized naming convention for database objects such as indexes, defaults, primary key, and foreign keys. The standardized name for each object is generated by the function [z.fn_GetExpectedName](#zfn_GetExpectedName).
+
+**Arguments**
+
+***@TableName*** *nvarchar(256)* = null, Specifies the name of the table object will have naming conventions applied. If 'NULL', procedure applies naming conventions to all objects in database.
+
+***@IgnoreError*** *bit* = 0, When 1, any errors encountered during the renaming process will be ignored.
+
+**Related Topics**
+
+[z.fn_GetExpectedName](#zfn_GetExpectedName)
 
 ## z.usp_ForcePartitionRetentionPolicy
 This procedure enforce partition retention policies defined in the table [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention) by applying htem to the respective partition functions. It automates the management of partitions.
@@ -1321,11 +1474,46 @@ This procedure enforce partition retention policies defined in the table [z.Part
 
 None
 
-**Reference**
+**Related Topics**
 
 [z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy) 
 
 [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention)
+
+## z.usp_GetQueryResultToSQL
+This procedure generates an SQL statement that, when executed, the reurns the data resulting from another query. 
+
+**Arguments**
+
+***@Query*** *nvarchar(max)*, Specifies the query whose result will be converted into an SQL statement. The query will be executed to extract the data.
+
+***@SQL*** *nvarchar(max)* output, generated SQL statement that returns the data from the provided query.
+
+**Examples**
+``` sql
+declare @SQL nvarchar(max)
+exec z.usp_GetQueryResultToSQL @Query = 'select top 5 * from sys.partitions', @SQL = @SQL output
+exec z.usp_PrintString @SQL
+print '================================================================='
+exec(@SQL)
+```
+The sql statement in variable `@SQL`
+
+``` sql
+select cast([partition_id] as bigint) as [partition_id],cast([object_id] as int) as [object_id],cast([index_id] as int) as [index_id],cast([partition_number] as int) as [partition_number],cast([hobt_id] as bigint) as [hobt_id],cast([rows] as bigint) as [rows],cast([filestream_filegroup_id] as smallint) as [filestream_filegroup_id],cast([data_compression] as tinyint) as [data_compression],cast([data_compression_desc] as nvarchar(60)) as [data_compression_desc],cast([xml_compression] as bit) as [xml_compression],cast([xml_compression_desc] as varchar(3)) as [xml_compression_desc]
+from (
+		values(196608,3,1,1,196608,1530,0,0,N'NONE',0,N'OFF')
+			,(327680,5,1,1,327680,195,0,0,N'NONE',0,N'OFF')
+			,(458752,7,1,1,458752,234,0,0,N'NONE',0,N'OFF')
+			,(524288,8,0,1,524288,2,0,0,N'NONE',0,N'OFF')
+			,(281474977103872,6,1,1,281474977103872,0,0,0,N'NONE',0,N'OFF')
+	) v([partition_id],[object_id],[index_id],[partition_number],[hobt_id],[rows],[filestream_filegroup_id],[data_compression],[data_compression_desc],[xml_compression],[xml_compression_desc])
+```
+Result set from executing @SQL
+![Example Image z.usp_GetQueryResultToSQL](./images/references/usp_GetQueryResultToSQL.png)
+Result in text format
+![Example Image z.usp_GetQueryResultToSQL](./images/references/usp_GetQueryResultToSQL1.png)
+
 
 ## z.usp_PrintString
 This procedure uses the PRINT command to output a long string. If the string contains multiple lines, it is printed line by line. For lines exceeding 4000 characters, the procedure prints 4000 characters at a time.
@@ -1405,7 +1593,7 @@ This table defines partition retention policy for each partition function. The p
 |PartitionsToKeep|int not null|Number of old partition to retain|
 |ArchivedSwappedPartitions|bit|Indicates whether swapped-out partitions are archived(`1`) or removed(`0`) |
 
-**Reference***
+**Related Topics***
 
 [z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy)
 
