@@ -214,6 +214,8 @@ This function retrieves the **SQL Agent Job ID** based on **Schema z** service j
 
 [z.usp_DisableServiceJob](#zusp_DisableServiceJob)
 
+[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+
 ## z.fn_GetServiceJobName
 This function construct the SQL Agent Job Name using the Schema z service job naming convention. The resulting job name is formatted as **z_(DatabaseName)_ServiceJobName**.
 
@@ -228,6 +230,8 @@ This function construct the SQL Agent Job Name using the Schema z service job na
 [z.fn_GetServiceJobID](#zfn_GetServiceJobID)
 
 [z.usp_DisableServiceJob](#zusp_DisableServiceJob)
+
+[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
 
 ## z.fn_GetZSequenceID
 This function generates a Schema z encoded Sequence ID combining current UTC date and time with a specified sequence number. The result is a bigint value that encodes both component.
@@ -437,7 +441,9 @@ begin catch
 end catch
 ```
 
+**Related Topic**
 
+[z.usp_SkipTrigger](#zusp_SkipTrigger)
 
 ## z.fn_SQLAgentScheduleTimeToTime
 This function converts a time value from SQL Server Agent Schedule format(an integer) to the time data type.
@@ -1289,6 +1295,8 @@ rollback
 
 [z.usp_DisableServiceJob](#zusp_DisableServiceJob)
 
+[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+
 ## z.usp_DataInitialization_PartitionedTableDataRetention
 This procedure initializes data for table [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention). It is invoked by procedure [z.usp_DataInitializationMaster](#zusp_DataInitializationMaster). 
 
@@ -1362,6 +1370,8 @@ This procedure disables a Schema z serivce job.
 [z.fn_GetServiceJobID](#zfn_GetServiceJobID)
 
 [z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
 
 ## z.usp_DropAllLocalTempTables
 This procedure drops all the local temp tables in the current session, ensuring a clean state for subsequnt operations.
@@ -1529,6 +1539,12 @@ exec z.usp_PrintString @str
 ```
 ![Example Image z.usp_PrintString](./images/references/PrintString.png)
 
+## z.usp_RefeshAllSQLModules
+This procedure refreshes the metadata for all non-encrypted SQL modules in the database by invoking the system procedure [sp_refreshsqlmodule](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-refreshsqlmodule-transact-sql). This ensures that the metadata is up-to-date and can help identify invalid SQL modules.
+
+**Arguments**
+***@RefreshTimes*** *int* = 1, Specifies number of times to refresh the objects. In most of the cases, a single refresh is sufficient. If one object depends on another with incorrect metadata, multiple refreshes may be needed to ensure all dependencies are updated correctly. 
+
 ## z.usp_ReleaseSemaphore
 This procedure releases a semaphore
 
@@ -1537,6 +1553,98 @@ This procedure releases a semaphore
 ***@LockOwner*** *varchar(32)*, Specifies whether the lock is associated with a **Transaction** or a **Session**. Default is Transaction. 
 
 For more informaiton, please check [***z.usp_AcquireSemaphore***](#zusp_AcquireSemaphore).
+
+## z.usp_RemapUserToLogin
+This procedure remaps a database user to a login, addressing situations where users from one environment (e.g., production) need to be mapped to corresponding logins in another environment (e.g., development). It is particularly useful in organizations where the development and production environments are in different Active Directory (AD) domains.
+
+**Scenario**
+
+When a production database is restored to a development environment:
+
+- The users from the production domain (e.g., DOMAIN_PRD\MyAccount) are carried over to the development database.
+- However, the SIDs for these users do not match the corresponding logins in the development domain (e.g., DOMAIN_DEV\MyAccount).
+- This procedure remaps DOMAIN_PRD\MyAccount to DOMAIN_DEV\MyAccount in the development environment, retaining all security configurations within the database.
+
+**Arguments**
+
+***@UserNameContains*** *nvarchar(128)* = null, Specifies the substring in the user name to be replaced (e.g., PRD in DOMAIN_PRD\MyAccount).
+
+***@UserNameReplacedWith*** *nvarchar(128)* = null, Specifies the replacement string for the user name (e.g., DEV to create DOMAIN_DEV\MyAccount).
+
+***@LoginNameContains*** *nvarchar(128)* = null, Specifies the substring in the login name to be replaced. This is optional and usually set to NULL.
+
+***@LoginNameReplacedWith*** *nvarchar(128)* = null, Specifies the replacement string for the login name. This is optional and usually set to NULL.
+
+
+**Examples**
+Map production users in the restored database to the corresponding development logins.
+``` sql
+exec z.usp_RemapUserToLogin 'PRD', 'DEV'
+```
+
+## z.usp_RemoveBlocker
+This procedure creates a job that continuously terminates sessions blocking the current session. It is particularly useful when performing critical operations that might otherwise be blocked by other concurrent operations in the database.
+
+The job will be automatically terminated and removed once no blockers are detected for 10 seconds.
+
+**Arguments**
+
+None
+
+**Examples**
+``` sql
+exec z.usp_RemoveBlocker
+-- Perform your work load here
+```
+
+## z.usp_RemoveOrphanedSchedule
+This procedure removes job schedules in SQL Server Agent that are not assigned to any jobs.
+
+**Arguments**
+
+***@AllOrphanedSchedules*** *bit* = 0, By default, it only removes orphaned schedules created by Schema z.
+
+**Examples**
+``` sql
+exec z.usp_RemoveOrphanedSchedule
+```
+
+## z.usp_RemoveSchemaZ
+This procedure removes all objects created by the Schema z installation program from the database. **All objects under the `z` schema will be removed.**
+
+**Arguments**
+
+***@Confirm*** *bit* = 0, Set to 1to confirm the removal of all objects created by Schema z. Default is 0 prevents accidential execution.
+
+## z.usp_RemoveServiceJob
+This procedure removes a service job.
+
+**Arguments**
+
+***@Name*** *nvarchar(255)*, Speifies the service name
+
+**Related Topics**
+
+[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
+
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
+
+[z.fn_GetServiceJobID](#zusp_GetServiceJobID)
+
+## z.usp_SkipTrigger
+This procedure sets flags to indicate which triggers should skip execution, based on logic implemented in the function [z.fn_ShouldSkipTrigger](#zfn_ShouldSkipTrigger) to perform skip logic in triggers.
+
+**arguments**
+
+***@ParentObjectNames*** *nvarchar(max)* = null, Specifies the parent objects whose triggers should skip execution. To skip all objects, pass `'all'`.
+
+***@TriggerNames*** *nvarchar(max)* = null, Specifies the triggers to be skipped.
+
+**Related Topics**
+
+[z.fn_ShouldSkipTrigger](#zfn_ShouldSkipTrigger)
 
 # Partitions
 
