@@ -208,17 +208,7 @@ This function retrieves the **SQL Agent Job ID** based on **Schema z** service j
 
 **Related Topics**
 
-[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
-
-[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
-
-[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
-
-[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
-
-[z.usp_StartServiceJob](#zusp_StartServiceJob)
-
-[z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName),  [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.fn_GetServiceJobName
@@ -230,17 +220,8 @@ This function construct the SQL Agent Job Name using the Schema z service job na
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
-
-[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
-
-[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
-
-[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
-
-[z.usp_StartServiceJob](#zusp_StartServiceJob)
-
-[z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), 
+[z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.fn_GetZSequenceID
@@ -650,6 +631,9 @@ select * from z.fn_BuildQueryCreateTrace(1)
 ```
 ![Example Image z.fn_BuildQueryCreateTrace](./images/references/fn_BuildQueryCreateTrace.png)
 
+**Related Topics**
+
+[z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
 
 ## z.fn_BuildQueryForcePartitionRetentionPolicy
 
@@ -675,9 +659,7 @@ This function generates queries to create partitons or swap out partitions in ta
 
 **Related Topics**
 
-[z.PartitionedTableDataRetention](#zPartitionedTableDataRetention)
-
-[z.usp_ForcePartitionRetentionPolicy](#zusp_ForcePartitionRetentionPolicy)
+[z.PartitionedTableDataRetention](#zPartitionedTableDataRetention), [z.usp_ForcePartitionRetentionPolicy](#zusp_ForcePartitionRetentionPolicy)
 
 ## z.fn_CleanseScheduleParameter ##
 
@@ -1299,17 +1281,7 @@ rollback
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
-
-[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
-
-[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
-
-[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
-
-[z.usp_StartServiceJob](#zusp_StartServiceJob)
-
-[z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.usp_DataInitialization_PartitionedTableDataRetention
@@ -1380,17 +1352,7 @@ This procedure disables a Schema z serivce job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
-
-[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
-
-[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
-
-[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
-
-[z.usp_StartServiceJob](#zusp_StartServiceJob)
-
-[z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.usp_DropAllLocalTempTables
@@ -1506,9 +1468,8 @@ None
 
 **Related Topics**
 
-[z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy) 
+[z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy), [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention)
 
-[z.PartitionedTableDataRetention](#zPartitionedTableDataRetention)
 
 ## z.usp_GetQueryResultToSQL
 This procedure generates an SQL statement that, when executed, the reurns the data resulting from another query. 
@@ -1645,17 +1606,7 @@ This procedure removes a service job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
-
-[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
-
-[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
-
-[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
-
-[z.usp_StartServiceJob](#zusp_StartServiceJob)
-
-[z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.usp_SkipTrigger
@@ -1672,7 +1623,7 @@ This procedure sets flags to indicate which triggers should skip execution, base
 [z.fn_ShouldSkipTrigger](#zfn_ShouldSkipTrigger)
 
 ## z.usp_StartServiceJob
-Starts a Schema z service job.
+This procedure starts a Schema z service job.
 
 **Arguments**
 
@@ -1680,20 +1631,10 @@ Starts a Schema z service job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
-
-[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
-
-[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
-
-[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
-
-[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
-
-[z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 ## z.usp_StopServiceJob
-Stops a Schema z service job.
+This procedure stops a Schema z service job.
 
 **Arguments**
 
@@ -1701,17 +1642,217 @@ Stops a Schema z service job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob)
 
-[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+## z.usp_TraceAddColumns
+This procedure adds trace columns to current trace. 
 
-[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
+**Arguments**
 
-[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
 
-[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+***@TraceID*** *int* = null, Specifies the ID of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
 
-[z.usp_StartServiceJob](#zusp_StartServiceJob)
+***@TraceEventColumnQuery*** *nvarchar(max)* = null, Specifies a query to return a list of the ColumnIDs. The query format is `select ColumnID from z.v_TraceColumn where ...`.
+
+***@EventColumnList*** *nvarchar(max)* = null, Specify a comma-separated list of trace column names to add. If ***'All'*** is specified, all columns from [z.v_TraceColumn](#zv_TraceColumn) will be added.
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+
+## z.usp_TraceAddEvents
+This procedure adds trace events and columns to current trace. 
+
+**Arguments**
+
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@TraceID*** *int* = null, Specifies the ID of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@TraceEventQuery*** *nvarchar(max)* = null, Specifies a query to return a list of the EventIDs. The query format is `select TraceEventID from  z.v_TraceEvent where ...`.
+
+***@EventList*** *nvarchar(max)* = null, Specify a comma-separated list of trace event names to add. If ***'All'*** is specified, all events from [z.v_TraceTraceEvent](#zTraceEvent) will be added.
+
+***@TraceEventColumnQuery*** *nvarchar(max)* = null, Specifies a query to return a list of the ColumnIDs. The query format is `select ColumnID from  z.v_TraceColumn where ...`.
+
+***@EventColumnList*** *nvarchar(max)* = null, Specify a comma-separated list of trace column names to add. If ***'All'*** is specified, all columns from [z.v_TraceColumn](#zv_TraceColumn) will be added.
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.usp_TraceAddFilter
+This procedure adds a filter to current trace.
+
+**Arguments**
+
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@TraceID*** *int* = null, Specifies the ID of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@ColumnName*** *varchar(128)* = null, Specified the name of the columns the filter appies to. Either ***@ColumnName*** or ***@ColumnID*** must be provided.
+
+***@ColumnID*** *int* = null, Specified the ID of the columns the filter appies to. Either ***@ColumnName*** or ***@ColumnID*** must be provided.
+
+***@LogicOperator*** *varchar(3)* = 'and', Specifies the logic operator to combine filters. Valid options are `-- can be 'and` and `or`.
+
+***@ComparisonOperator*** *varchar(7)* = '=', Specifies the comparison operator. Valid options are `=`, `!=`, `<>`, `>`, `<`, `>=`, `<=`, `like`, and `not like`.
+
+***@Value*** *sql_variant*, Specifies the value to be compared.
+
+**Examples**
+This example adds filter `DatabaseID > 6` to the trace
+``` sql
+exec z.usp_TraceAddFilter @TraceName = 'MyTrace', @ColumnName = 'DatabaseID', @LogicOperator = 'and', @ComparisonOperator = '=', @Value = 6
+```
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+
+## z.usp_TraceClose
+This procedure closes one or multiple traces.
+
+**Arguments**
+
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace.
+
+***@TraceID*** *int* = null, Specifies the ID of the trace.
+
+***@CurrentSessionOnly*** *bit* = 1, Specifies whether to close only the traces within current session.
+
+**Examples**
+Close a specific trace by name.
+``` sql
+exec z.usp_TraceClose @TraceName = 'MyTrace', @CurrentSessionOnly = 0
+```
+Close a specific trace by ID.
+``` sql
+exec z.usp_TraceClose @TraceID = 6, @CurrentSessionOnly = 0
+```
+Close all traces in current session.
+``` sql
+exec z.usp_TraceClose @CurrentSessionOnly = 1
+```
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.usp_TraceCollectAndClose
+
+This procedure creates the trace table if not exits, starts and collects the trace data, write the data to trace table in transaction, executes trace triggers, and closes the trace(s) on completion. 
+
+**Arguments**
+
+***@TraceName*** *nvarchar(128)* = null, Specifies the name of the trace. If neither ***@TraceName*** nor ***@TraceID*** is provided, all traces in current session will be executed.
+
+***@TraceID*** *int* = null, Specifies the nameID of the trace. If neither ***@TraceName*** nor ***@TraceID*** is provided, all traces in current session will be executed.
+
+***@MaxDurationInSec*** *int* = 2147483647, Specifies number of seconds the trace can run. When the execution exceeds this limit, trace will be stopped and closed.
+
+***@TransactionDurationInSec*** *int* = 3, Specifies max duration in seconds for the transaction involved in the trace-writing process.
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+
+## z.usp_TraceRefreshMetaData
+This procedure create view [z.v_TraceMetaData](#zv_TraceMetaData) and [z.v_TraceDefinition](#zv_TraceMetaData). Trace metadata varies across different SQL Server versions. During installation of Schema z, this procedure is ecxecuted to ensure the views are created.
+
+**Arguments**
+
+None
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+
+
+## z.usp_TraceRemoveColumns
+This procedure removes trace columns from current trace.
+
+**Arguments**
+
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@TraceID*** *int* = null, Specifies the ID of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@TraceEventColumnQuery*** *nvarchar(max)* = null, Specifies a query to return a list of the ColumnIDs. The query format is `select ColumnID from z.v_TraceColumn where ...`.
+
+***@EventColumnList*** *nvarchar(max)* = null, Specify a comma-separated list of trace column names to add. If ***'All'*** is specified, all columns from [z.v_TraceColumn](#zv_TraceColumn) will be added.
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+
+## z.usp_TraceRemoveEvents
+This procedure removes trace events from current trace.
+
+**Arguments**
+
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@TraceID*** *int* = null, Specifies the ID of the trace. Either ***@TraceName*** or ***@TraceID*** must be provided.
+
+***@TraceEventQuery*** *nvarchar(max)* = null, Specifies a query to return a list of the EventIDs. The query format is `select TraceEventID from  z.v_TraceEvent where ...`.
+
+***@EventList*** *nvarchar(max)* = null, Specify a comma-separated list of trace event names to add. If ***'All'*** is specified, all events from [z.v_TraceTraceEvent](#zTraceEvent) will be added.
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.usp_TraceStart
+This procedure starts trace(s).
+
+**Arguments**
+
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace.
+
+***@TraceID*** *int* = null, Specifies the ID of the trace.
+
+***@CurrentSessionOnly*** *bit* = 1, Specifies whether to start only the traces within current session.
+
+**Examples**
+Start a specific trace by name.
+``` sql
+exec z.usp_TraceStart @TraceName = 'MyTrace', @CurrentSessionOnly = 0
+```
+Start a specific trace by ID.
+``` sql
+exec z.usp_TraceStart @TraceID = 6, @CurrentSessionOnly = 0
+```
+Start all traces in current session.
+``` sql
+exec z.usp_TraceStart @CurrentSessionOnly = 1
+```
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+
+## z.usp_TraceStop
+This procedure stops trace(s).
+
+**Arguments**
+
+***@TraceName*** *varchar(128)* = null, Specifies the name of the trace.
+
+***@TraceID*** *int* = null, Specifies the ID of the trace.
+
+***@CurrentSessionOnly*** *bit* = 1, Specifies whether to stop only the traces within current session.
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
 
 # Partitions
 
@@ -1745,6 +1886,7 @@ OriginalDate            OriginalSequence     ID                   Date          
 */
 ```
 
+
 # Tables
 
 ## z.PartitionedTableDataRetention
@@ -1770,15 +1912,11 @@ This table defines partition retention policy for each partition function. The p
 
 **Related Topics***
 
-[z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy)
-
-[z.usp_ForcePartitionRetentionPolicy](#zusp_ForcePartitionRetentionPolicy)
+[z.fn_BuildQueryForcePartitionRetentionPolicy](#zfn_BuildQueryForcePartitionRetentionPolicy), [z.usp_ForcePartitionRetentionPolicy](#zusp_ForcePartitionRetentionPolicy)
 
 ## z.Trace
 
 This table stores the information about the trace created by Schema z trace framework.
-
-
 
 |ColumnName|Data Type|Description|
 |---|---|---|
@@ -1790,6 +1928,10 @@ This table stores the information about the trace created by Schema z trace fram
 |ReceivingTable|nvarchar(128) not null|Name of the table that stores the trace data. This table does not need to be created in advance. procedure **z.usp_TraceCollectAndClose** will create it on partition scheme **PS_SchemaZPartitionGeneric** when it does not exists.|
 |CreatorSessionID|int not null|Session ID of the session that created the trace|
 
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
 # z.TraceTrigger
 
 This table defines the mapping between trace events and the procedures to be executed when those events are triggered. It is part of the Schema z trace framework.
@@ -1798,6 +1940,119 @@ This table defines the mapping between trace events and the procedures to be exe
 |---|---|---|
 |TraceID|int not null, PK|Trace ID|
 |EventName|varchar(128) not null, PK|Name of the event that triggers the executiono of a procedure. |
-|ProcedureName|nvarchar(128) not null|Name of the procedure to be executed when event occurs. Parameters of the procedure are @TraceID int, @EventName varchar(128), @TraceSequence bigint|
+|ProcedureName|nvarchar(128) not null|Name of the procedure to be executed when event occurs. Parameters of the procedure are `@TraceID int`, `@EventName varchar(128)`, and `@TraceSequence bigint`|
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
 
 # Views
+
+##z.v_Trace
+
+This view presents information about the trace created by Schema z trace framework with status information.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|TraceID|int not null, PK|Trace ID|
+|Name|nvarchar(128) not null| Name of the trace|
+|Description|nvarchar(max)|Additional user information|
+|CreationDate|datetime not null|Date and time when trace is created|
+|ModificationDate|datetime not null|Last modification date|
+|ReceivingTable|nvarchar(128) not null|Name of the table that stores the trace data. This table does not need to be created in advance. procedure **z.usp_TraceCollectAndClose** will create it on partition scheme **PS_SchemaZPartitionGeneric** when it does not exists.|
+|CreatorSessionID|int not null|Session ID of the session that created the trace|
+|Status|varchar(16) not null| Stopped, Running, and Not Available|
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.v_TraceColumn
+This view provides a list of all applicable trace columns, sourced from the system view [sys.trace_columns](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-trace-columns-transact-sql) 
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|ColumnID|smallint not null|Unique identifier for the column.|
+|ColumnName|nvarchar(128)|Name of the trance column|
+|SystemDataType|nvarchar(128)|Data type as defined in *sys.trace_columns*|
+|DataType|nvarchar(128)|Data type as defined in Schema z.|
+|MaxSize|int|Maximum length of the column.|
+|Definition|nvarchar(128)|Full column definition.|
+|IsFilterable|bit not null|Indicates whether the column can be filtered.|
+|IsRepeatable|bit not null|Indicates if the column can repeat in trace data.|
+|IsRepeatedBase|bit not null|Indicates if the column is a repeated base.|
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.v_TraceDefinition
+This view provides the definition of events, columns, and filters of each system trace in one view. This view is created by procedure [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData).
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|TraceID|int not null||
+|IsActive|int not null|Indicates whether the trace is active (1) or inactive (0).|
+|CategoryName|nvarchar(128)|Name of the category to which the trace event belongs.|
+|EventName|nvarchar(128)|Name of the trace event.|
+|TraceEventID|smallint||
+|IsEventSelected|int not null|Indicates whether the event is selected (1) or not (0) for the trace.|
+|Event Columns|nvarchar(max)|Describes the status of columns for the event: `NULL`: The column is not selected for the event, `Empty String ('')`: The column is selected for the event. `Other Strings`: Represents the filter condition applied to this column.|
+
+**Examples**
+To get the definition of default trace
+``` sql
+select * from z.v_TraceDefinition where IsEventSelected = 1 and TraceID = 1
+```
+![Example Image z.v_TraceDefinition](./images/references/v_TraceDefinition.png)
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.v_TraceEvent
+This view provides list of traces defined in the system.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|TraceEventID|smallint not null|Unique identifier for the trace event.|
+|CategoryName|nvarchar(128)|Name of the category to which the event belongs.|
+|EventName|nvarchar(128)|Name of the trace event.|
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEventColumn](#zv_TraceEventColumn), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.v_TraceEventColumn
+This view provides the map of trace events and columns.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|TraceEventID|smallint not null|Unique identifier for the trace event.|
+|CategoryName|nvarchar(128)|Name of the category to which the event belongs.|
+|EventName|nvarchar(128)|Name of the trace event.|
+|ColumnID|smallint not null|Unique identifier for the trace column.|
+|ColumnName|nvarchar(128)|Name of the trace column.|
+|DataType|nvarchar(128)|Data type of the column.|
+|MaxSize|int|Maximum length of the column.|
+|IsFilterable|bit not null|Indicates whether the column can be filtered.|
+|IsRepeatable|bit not null|Indicates if the column can repeat in trace data.|
+|IsRepeatedBase|bit not null|Indicates if the column is a repeated base column.|
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceMetaData](#zv_TraceMetaData)
+
+## z.v_TraceMetaData
+This view provides the map of events and columns in one view. This view is created by procedure [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData).
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|CategoryName|nvarchar(128)|Name of the category to which the trace event belongs.|
+|EventName|nvarchar(128)|Name of the event.|
+|TraceEventID|smallint not null|ID of the event|
+|Event Columns|int not null|Indicate whether the event column is applicable to the event (1) or not (0).|
+
+**Related Topics**
+
+[z.fn_BuildQueryCreateTrace](#zfn_BuildQueryCreateTrace), [z.Trace](#zTrace), [z.TraceTrigger](#zTraceTrigger), [z.usp_TraceAddColumns](#zusp_TraceAddColumns), [z.usp_TraceAddEvents](#zusp_TraceAddEvents), [z.usp_TraceAddFilter](#zusp_TraceAddFilter), [z.usp_TraceClose](#zusp_TraceClose), [z.usp_TraceCollectAndClose](#zusp_TraceCollectAndClose), [z.usp_TraceCreate](#zusp_TraceCreate), [z.usp_TraceRefreshMetaData](#zusp_TraceRefreshMetaData), [z.usp_TraceRemoveColumns](#zusp_TraceRemoveColumns), [z.usp_TraceRemoveEvents](#zusp_TraceRemoveEvents), [z.usp_TraceStart](#zusp_TraceStart), [z.usp_TraceStop](#zusp_TraceStop), [z.v_Trace](#zv_Trace), [z.v_TraceColumn](#zv_TraceColumn), [z.v_TraceDefinition](#zv_TraceDefinition), [z.v_TraceEvent](#zv_TraceEvent), [z.v_TraceEventColumn](#zv_TraceEventColumn)
