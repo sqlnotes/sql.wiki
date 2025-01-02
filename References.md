@@ -1948,7 +1948,90 @@ This table defines the mapping between trace events and the procedures to be exe
 
 # Views
 
-##z.v_Trace
+## z.v_ActiveSessions
+This view provides enhanced active session information by combining data from [sys.dm_exec_requests](https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-requests-transact-sql) with additional details retrieved from other dynamic management views(DMVs).
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|SessionID|smallint not null|Session ID|
+|StartDate|datetime not null|Start date of the request|
+|BlockingSessionID|smallint|Blocking session ID|
+|DurationInSecond|int|Total duration of the request in seconds|
+|Status|nvarchar(30) not null|Current status of the session (e.g. running, suspended...)|
+|Command|nvarchar(32) not null|Command being executed|
+|WaitType|nvarchar(60)||
+|WaitTime|int not null|Time spent waiting(in milliseconds)|
+|WaitResource|nvarchar(256) not null||
+|LastWaitType|nvarchar(60) not null||
+|CPU|int not null|CPU time (in milliseconds) consumed by the request.|
+|Reads|bigint not null|Total number of physical reads performed by the request.|
+|Writes|bigint not null|Total number of writes performed by the request.|
+|LogicalReads|bigint not null|Total number of logical reads performed by the request.|
+|TotalElapsedTime|int not null|Total elapsed time (in milliseconds) since the request started.|
+|DatabaseName|nvarchar(128)||
+|SQLText|nvarchar(max)|SQL query text being executed by the request.|
+|QueryPlan|xml|Execution plan of the current query.|
+|GrantedMemory|int not null|Memory granted to the session (in kilobytes).|
+|NestedLevel|int not null|Depth of the nested execution levels.|
+|RowCount|bigint not null||
+|OpenTranCount|int not null||
+|TransactionIsolationLevel|smallint not null||
+|LoginName|nvarchar(128)||
+|HostName|nvarchar(128)||
+|HostAddress|nvarchar(48)||
+|ApplicationName|nvarchar(128)||
+
+
+## z.v_CheckConstraints
+This view provides a list of all check constraints in the database along with their definitions and related metadata.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|ObjectID|int not null|The object ID of the check constraint|
+|SchemaName|nvarchar(128)||
+|CheckConstraintName|nvarchar(128) not null|Name of the check constraint|
+|ParentObjectID|int not null||
+|ParentObjectName|nvarchar(128)||
+|ParentColumnName|nvarchar(128)||
+|Definition|nvarchar(max)||
+|IsDisabled|bit not null||
+|IsSystemNamed|bit not null||
+|IsNotTrusted|bit not null||
+
+## z.v_CPUMemoryStats
+This view provides information about CPU and memory utilization extracted from the SQL Server OS ring buffer `RING_BUFFER_SCHEDULER_MONITOR`.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|RecordID|int|Record ID in the ring buffer|
+|Date|datetime|timestamp of the record|
+|SystemIdle|int|Percentage of CPU utilization in an idle state.|
+|SQLProcessUtilization|int|Percentage of CPU utilized by the SQL Server process.|
+|Other|int|Percentage of CPU utilized by other processes.|
+|UserModeTime|bigint|Total time (in microseconds) spent in user mode.|
+|KernelModeTime|bigint|Total time (in microseconds) spent in kernel mode.|
+|PageFaults|int|Number of page faults observed.|
+|WorkingSetDelta|int|Change in the working set size (in KB).|
+|MemoryUtilizationPercentage|int|Percentage of memory utilization based on the working set size.|
+
+## z.v_DefaultConstraints
+This view provides a list of all default constraints in the database, including their definitions and related metadata.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|ObjectID|int not null|ID of default constraint object|
+|SchemaName|nvarchar(128)||
+|DefaultName|nvarchar(128) not null||
+|ExpectedDefaultName|nvarchar(128)|The expected naming convention for the default constraint.|
+|ParentObjectID|int not null||
+|ParentColumnID|int not null||
+|ParentObjectName|nvarchar(128)||
+|ParentColumnName|nvarchar(128)||
+|Definition|nvarchar(max)||
+|IsSystemNamed|bit not null||
+
+
+## z.v_Trace
 
 This view presents information about the trace created by Schema z trace framework with status information.
 
