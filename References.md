@@ -208,13 +208,18 @@ This function retrieves the **SQL Agent Job ID** based on **Schema z** service j
 
 **Related Topics**
 
-[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
-
 [z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
 
 [z.usp_DisableServiceJob](#zusp_DisableServiceJob)
 
 [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+
+[z.usp_StartServiceJob](#zusp_StartServiceJob)
+
+[z.usp_StopServiceJob](#zusp_StopServiceJob)
+
 
 ## z.fn_GetServiceJobName
 This function construct the SQL Agent Job Name using the Schema z service job naming convention. The resulting job name is formatted as **z_(DatabaseName)_ServiceJobName**.
@@ -225,13 +230,18 @@ This function construct the SQL Agent Job Name using the Schema z service job na
 
 **Related Topics**
 
-[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
-
 [z.fn_GetServiceJobID](#zfn_GetServiceJobID)
+
+[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
 
 [z.usp_DisableServiceJob](#zusp_DisableServiceJob)
 
 [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+
+[z.usp_StartServiceJob](#zusp_StartServiceJob)
+
+[z.usp_StopServiceJob](#zusp_StopServiceJob)
+
 
 ## z.fn_GetZSequenceID
 This function generates a Schema z encoded Sequence ID combining current UTC date and time with a specified sequence number. The result is a bigint value that encodes both component.
@@ -1297,6 +1307,11 @@ rollback
 
 [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
 
+[z.usp_StartServiceJob](#zusp_StartServiceJob)
+
+[z.usp_StopServiceJob](#zusp_StopServiceJob)
+
+
 ## z.usp_DataInitialization_PartitionedTableDataRetention
 This procedure initializes data for table [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention). It is invoked by procedure [z.usp_DataInitializationMaster](#zusp_DataInitializationMaster). 
 
@@ -1365,13 +1380,18 @@ This procedure disables a Schema z serivce job.
 
 **Related Topics**
 
-[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
-
 [z.fn_GetServiceJobID](#zfn_GetServiceJobID)
 
 [z.fn_GetServiceJobName](#zfn_GetServiceJobName)
 
+[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
+
 [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+
+[z.usp_StartServiceJob](#zusp_StartServiceJob)
+
+[z.usp_StopServiceJob](#zusp_StopServiceJob)
+
 
 ## z.usp_DropAllLocalTempTables
 This procedure drops all the local temp tables in the current session, ensuring a clean state for subsequnt operations.
@@ -1625,13 +1645,18 @@ This procedure removes a service job.
 
 **Related Topics**
 
-[z.usp_CreateServiceJob](#zfn_CreateServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
 
 [z.fn_GetServiceJobName](#zfn_GetServiceJobName)
 
+[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
+
 [z.usp_DisableServiceJob](#zusp_DisableServiceJob)
 
-[z.fn_GetServiceJobID](#zusp_GetServiceJobID)
+[z.usp_StartServiceJob](#zusp_StartServiceJob)
+
+[z.usp_StopServiceJob](#zusp_StopServiceJob)
+
 
 ## z.usp_SkipTrigger
 This procedure sets flags to indicate which triggers should skip execution, based on logic implemented in the function [z.fn_ShouldSkipTrigger](#zfn_ShouldSkipTrigger) to perform skip logic in triggers.
@@ -1645,6 +1670,48 @@ This procedure sets flags to indicate which triggers should skip execution, base
 **Related Topics**
 
 [z.fn_ShouldSkipTrigger](#zfn_ShouldSkipTrigger)
+
+## z.usp_StartServiceJob
+Starts a Schema z service job.
+
+**Arguments**
+
+***@Name*** *nvarchar(255)* , specifies the name of the service job
+
+**Related Topics**
+
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
+
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
+
+[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
+
+[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+
+[z.usp_StopServiceJob](#zusp_StopServiceJob)
+
+## z.usp_StopServiceJob
+Stops a Schema z service job.
+
+**Arguments**
+
+***@Name*** *nvarchar(255)* , specifies the name of the service job
+
+**Related Topics**
+
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID)
+
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName)
+
+[z.usp_CreateServiceJob](#zusp_CreateServiceJob)
+
+[z.usp_DisableServiceJob](#zusp_DisableServiceJob)
+
+[z.usp_RemoveServiceJob](#zusp_RemoveServiceJob)
+
+[z.usp_StartServiceJob](#zusp_StartServiceJob)
 
 # Partitions
 
