@@ -1451,7 +1451,7 @@ This procedure enforces a standardized naming convention for database objects su
 
 **Arguments**
 
-***@TableName*** *nvarchar(256)* = null, Specifies the name of the table object will have naming conventions applied. If 'NULL', procedure applies naming conventions to all objects in database.
+***@TableName*** *nvarchar(256)* = null, Specifies the name of the table object will have naming conventions applied. If 'NULL', procedure applies naming conventions to all objects that under the schema specified in table [z.DatabaseSchemas](#zDatabaseSchemas) in database. 
 
 ***@IgnoreError*** *bit* = 0, When 1, any errors encountered during the renaming process will be ignored.
 
@@ -1888,6 +1888,16 @@ OriginalDate            OriginalSequence     ID                   Date          
 
 
 # Tables
+
+## z.DatabaseSchemas
+This table stores the list of schemas that can be operated on by Schema z procedures. Currently it's referenced by procedure [z.usp_ForceNamingConvention](#zusp_ForceNamingConvention) and initialized using Procedure **z.usp_DataInitialization_DatabaseSchema**. By default, the table includes schema `dbo` and `z`.
+
+|ColumnName|Data Type|Description|
+|---|---|---|
+|SchemaName|nvarchar(128) not null PK|Schemas can be operated by procedures in Schema z.|
+
+**Related Topics**
+[z.usp_ForceNamingConvention](#zusp_ForceNamingConvention)
 
 ## z.PartitionedTableDataRetention
 
