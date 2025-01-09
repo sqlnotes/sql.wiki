@@ -481,7 +481,7 @@ This function generates queries to create logins based on existing logins. For S
 ``` sql
 select * from z.fn_BuildQueryCopyLogin('sa', 'NewLogin')
 ```
-![Example Image z.fn_BuildQueryCopyLogin](./images/references/fn_BuildQueryCopyLogin.png)
+![Example Image z.fn_BuildQueryCopyLogin](./images/fn_BuildQueryCopyLogin.png)
 
 ## z.fn_BuildQueryCopyLoginPermission
 This function generates queries to grant permission to a login based on the permissions of a source login. It also replicates its membership in server role. 
@@ -497,7 +497,7 @@ This function generates queries to grant permission to a login based on the perm
 ``` sql
 select * from z.fn_BuildQueryCopyLoginPermission('sa', 'NewLogin')
 ```
-![Example Image z.fn_BuildQueryCopyLoginPermission](./images/references/fn_BuildQueryCopyLoginPermission.png)
+![Example Image z.fn_BuildQueryCopyLoginPermission](./images/fn_BuildQueryCopyLoginPermission.png)
 
 ## z.fn_BuildQueryCopyTableSchema
 
@@ -548,7 +548,7 @@ if object_id('dbo.test') is not null
 	drop table dbo.test;
 go
 ```
-![Example Image z.fn_BuildQueryCopyTableSchema](./images/references/fn_BuildQueryCopyTableSchema.png)
+![Example Image z.fn_BuildQueryCopyTableSchema](./images/fn_BuildQueryCopyTableSchema.png)
 
 ## z.fn_BuildQueryCopyUserPermission
 This function generates queries to grant permission to an user based on the permissions of a source user. It also replicates its membership in database role.
@@ -562,7 +562,7 @@ This function generates queries to grant permission to an user based on the perm
 ``` sql
 select * from z.fn_BuildQueryCopyUserPermission('dbo', 'NewUser')
 ```
-![Example Image z.fn_BuildQueryCopyTableSchema](./images/references/fn_BuildQueryCopyUserPermission.png)
+![Example Image z.fn_BuildQueryCopyTableSchema](./images/fn_BuildQueryCopyUserPermission.png)
 
 ## z.fn_BuildQueryCreatePartitionForDateRange
 
@@ -608,7 +608,7 @@ select *
 from z.fn_BuildQueryCreatePartitionForDateRange(NULL, 'PF_Test', 'Hourly', 4, '2025-01-01', null, 6, 'Default')
 rollback
 ```
-![Example Image z.fn_BuildQueryCreatePartitionForDateRange](./images/references/fn_BuildQueryCreatePartitionForDateRange.png)
+![Example Image z.fn_BuildQueryCreatePartitionForDateRange](./images/fn_BuildQueryCreatePartitionForDateRange.png)
 
 ## z.fn_BuildQueryCreateTrace
 
@@ -629,7 +629,7 @@ This function generates queries to create trace with Schema z trace framework. I
 ``` sql
 select * from z.fn_BuildQueryCreateTrace(1)
 ```
-![Example Image z.fn_BuildQueryCreateTrace](./images/references/fn_BuildQueryCreateTrace.png)
+![Example Image z.fn_BuildQueryCreateTrace](./images/fn_BuildQueryCreateTrace.png)
 
 **Related Topics**
 
@@ -1058,7 +1058,7 @@ For detailed information, visit [***z.fn_FromSQLAgentSchedule***](#zfn_FromSQLAg
 select * 
 from z.fn_ToSQLAgentSchedule('Monthly', 1, 'First Monday, last Friday, 10, 11, 12', 'minute', 15, '06:00-18:00', null, null)
 ```
-![Example Image z.fn_ToSQLAgentSchedule](./images/references/fn_ToSQLAgentSchedule.png)
+![Example Image z.fn_ToSQLAgentSchedule](./images/fn_ToSQLAgentSchedule.png)
 
 # Procedures
 
@@ -1233,7 +1233,7 @@ from z.fn_SplitString(@ScheduleNames, ',') z
 	inner join msdb..sysschedules s on s.name = z.Value
 rollback
 ```
-![Example Image z.usp_CreateSchedule](./images/references/usp_CreateSchedule.png)
+![Example Image z.usp_CreateSchedule](./images/usp_CreateSchedule.png)
 
 ## z.usp_CreateServiceJob
 This procedure creates a service job that currently supports database status checking and only one job step. The service job will execute a specified command and can optionally delete itself after execution.
@@ -1277,7 +1277,7 @@ exec z.usp_CreateServiceJob 'MyTest', 'select 1'
 exec msdb..sp_help_job @job_name = @JobName
 rollback
 ```
-![Example Image z.usp_CreateServiceJob](./images/references/usp_CreateServiceJob.png)
+![Example Image z.usp_CreateServiceJob](./images/usp_CreateServiceJob.png)
 
 **Related Topics**
 
@@ -1501,9 +1501,9 @@ from (
 	) v([partition_id],[object_id],[index_id],[partition_number],[hobt_id],[rows],[filestream_filegroup_id],[data_compression],[data_compression_desc],[xml_compression],[xml_compression_desc])
 ```
 Result set from executing @SQL
-![Example Image z.usp_GetQueryResultToSQL](./images/references/usp_GetQueryResultToSQL.png)
+![Example Image z.usp_GetQueryResultToSQL](./images/usp_GetQueryResultToSQL.png)
 Result in text format
-![Example Image z.usp_GetQueryResultToSQL](./images/references/usp_GetQueryResultToSQL1.png)
+![Example Image z.usp_GetQueryResultToSQL](./images/usp_GetQueryResultToSQL1.png)
 
 
 ## z.usp_PrintString
@@ -1518,7 +1518,7 @@ This procedure uses the PRINT command to output a long string. If the string con
 declare @str nvarchar(max) = replicate(cast('abc' as varchar(max)), 6000)
 exec z.usp_PrintString @str
 ```
-![Example Image z.usp_PrintString](./images/references/PrintString.png)
+![Example Image z.usp_PrintString](./images/PrintString.png)
 
 ## z.usp_RefeshAllSQLModules
 This procedure refreshes the metadata for all non-encrypted SQL modules in the database by invoking the system procedure [sp_refreshsqlmodule](https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-refreshsqlmodule-transact-sql). This ensures that the metadata is up-to-date and can help identify invalid SQL modules.
@@ -2243,7 +2243,7 @@ To get the definition of default trace
 ``` sql
 select * from z.v_TraceDefinition where IsEventSelected = 1 and TraceID = 1
 ```
-![Example Image z.v_TraceDefinition](./images/references/v_TraceDefinition.png)
+![Example Image z.v_TraceDefinition](./images/v_TraceDefinition.png)
 
 **Related Topics**
 
