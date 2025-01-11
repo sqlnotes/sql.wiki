@@ -19,7 +19,7 @@ To customized the naming conventions, you can modify the function [z.fn_GetExpec
 ## Indexes
 In Schema z, index names are designed to reflect key columns and type of the indexes (e.g. primary key, unique key, XML index, column store index). However, hte naming convention does not indicate whether an index is clustered, as primary keys are the clustered key of a table in most of the cases.
 
-- Indexes: `IX_SchemaName_ObjectName_KeyColumnName1_KeyColumnName2...`, if two indexes have the smae key columns but different included or filtered columns, the procedure [z.usp_ForceNamingConvention](References#zusp_forcenamingconvention) will fail since the expected names are identical.
+- Indexes: `IX_SchemaName_ObjectName_KeyColumnName1_KeyColumnName2...`, if two indexes have the same key columns but different included or filtered columns, the procedure [z.usp_ForceNamingConvention](References#zusp_forcenamingconvention) will fail since the expected names are identical.
 
 - Primary key: `PK_SchemaName_ObjectName`
 
