@@ -208,7 +208,7 @@ This function retrieves the **SQL Agent Job ID** based on **Schema z** service j
 
 **Related Topics**
 
-[z.fn_GetServiceJobName](#zfn_GetServiceJobName),  [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobName](#zfn_GetServiceJobName),  [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_EnableServiceJob](#zusp_EnableServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.fn_GetServiceJobName
@@ -220,7 +220,7 @@ This function construct the SQL Agent Job Name using the Schema z service job na
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), 
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_EnableServiceJob](#zusp_EnableServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), 
 [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
@@ -1302,7 +1302,7 @@ rollback
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_EnableServiceJob](#zusp_EnableServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.usp_DataInitialization_PartitionedTableDataRetention
@@ -1373,8 +1373,18 @@ This procedure disables a Schema z serivce job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_EnableServiceJob](#zusp_EnableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
+## z.usp_EnableServiceJob
+This procedure enables a Schema z serivce job.
+
+**Arguments**
+
+***@Name*** *nvarchar(255)*, Specifies the name of Schema z service job
+
+**Related Topics**
+
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 ## z.usp_DropAllLocalTempTables
 This procedure drops all the local temp tables in the current session, ensuring a clean state for subsequent operations.
@@ -1627,7 +1637,7 @@ This procedure removes a service job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_EnableServiceJob](#zusp_EnableServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 
 ## z.usp_SkipTrigger
@@ -1652,7 +1662,7 @@ This procedure starts a Schema z service job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_EnableServiceJob](#zusp_EnableServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StopServiceJob](#zusp_StopServiceJob)
 
 ## z.usp_StopServiceJob
 This procedure stops a Schema z service job.
@@ -1663,7 +1673,7 @@ This procedure stops a Schema z service job.
 
 **Related Topics**
 
-[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob)
+[z.fn_GetServiceJobID](#zfn_GetServiceJobID), [z.fn_GetServiceJobName](#zfn_GetServiceJobName), [z.usp_CreateServiceJob](#zusp_CreateServiceJob), [z.usp_EnableServiceJob](#zusp_EnableServiceJob), [z.usp_DisableServiceJob](#zusp_DisableServiceJob), [z.usp_RemoveServiceJob](#zusp_RemoveServiceJob), [z.usp_StartServiceJob](#zusp_StartServiceJob)
 
 ## z.usp_TraceAddColumns
 This procedure adds trace columns to current trace. 
@@ -2204,7 +2214,7 @@ This view provides an overview of all SQL Agent jobs in teh msdb, including thei
 |JobName|nvarchar(128) not null||
 |Description|nvarchar(512)||
 |IsActive|tinyint not null||
-|IsExecuting|int not null||
+|IsExecuting|int not null|It only specifies whether or not the execution status of Schema Z jobs|
 |IszServiceJob|int not null|Indicates if the job is a Schema z job|
 |ServiceName|nvarchar(4000)|If it is a schema z job, here will be the name of the service, otherwise NULL|
 
