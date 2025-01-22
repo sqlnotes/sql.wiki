@@ -43,8 +43,7 @@ To start a asynchronous process, you can create a job with the work load, config
 ``` sql
 use abc
 go
-declare @Command nvarchar(max)= 'YourWorkLoad', 
-		@MyServiceJobName varchar(100) = 'Service Job for Session ' + cast(@@spid as varchar(100))
+declare @Command nvarchar(max)= 'YourWorkLoad', @MyServiceJobName varchar(100) = 'Service Job for Session ' + cast(@@spid as varchar(100)) + '-' + cast(newid() as varchar(100))
 exec z.usp_CreateServiceJob @Name = @MyServiceJobName, @Command = @Command, @DeleteAfterExecution = 3, @Frequency = 'Daily'
 exec z.usp_StartServiceJob @Name = @MyServiceJobName
 ```
@@ -53,10 +52,7 @@ Create a job to run every hour between `6 AM` and `6 PM` daily.
 ``` sql
 use abc
 go
-exec z.usp_CreateServiceJob @Name = 'My Test1', @Command = 'select 1', 
-							@Frequency = 'Daily', @Interval = 1,
-							@IntradayFrequency = 'Hourly', @IntradayInterval = 1,
-							@ByTime = '6:00-18:00'
+exec z.usp_CreateServiceJob @Name = 'My Test1', @Command = 'select 1', @Frequency = 'Daily', @Interval = 1, @IntradayFrequency = 'Hourly', @IntradayInterval = 1,@ByTime = '6:00-18:00'
 ```
 ![Example Image usp_CreateServiceJob.png](./images/usp_CreateServiceJob_4.png)
 
@@ -64,10 +60,7 @@ Following example creates a job scheduled to execute every 15 minutes daily betw
 ``` sql
 use abc
 go
-exec z.usp_CreateServiceJob @Name = 'My Test1', @Command = 'select 1', 
-							@Frequency = 'Daily', @Interval = 1,
-							@IntradayFrequency = 'minute', @IntradayInterval = 15,
-							@ByTime = '3:00-5:00,15:00-17:00'
+exec z.usp_CreateServiceJob @Name = 'My Test1', @Command = 'select 1', @Frequency = 'Daily', @Interval = 1, @IntradayFrequency = 'minute', @IntradayInterval = 15, @ByTime = '3:00-5:00,15:00-17:00'
 ```
 ![Example Image usp_CreateServiceJob.png](./images/usp_CreateServiceJob_5.png)
 
@@ -77,9 +70,7 @@ In SQL Agent, schedules are defined using 10 integer-type parameters which are n
 
 Procedure [z.usp_CreateSchedule](References#zusp_createschedule) creates one or multiple SQL Agent Job Schedules based on the parameters defined. The Job Schedules have been defined already in SQL Agent will be skipped. Procedure [z.usp_RemoveOrphanedSchedule](References#zusp_removeorphanedschedule) removes the SQL Agent Schedules created by Schema z that are not associated with any jobs.
 ``` sql
-exec z.usp_CreateSchedule	@Frequency = 'Weekly', @Interval = 1, @ByDay= 'Saturday,Sunday',
-							@IntradayFrequency = 'Minute', @IntradayInterval = 10, @ByTime = '1:20-6:00',
-							@StartDate = null, @EndDate = null, @ScheduleNames = null
+exec z.usp_CreateSchedule @Frequency = 'Weekly', @Interval = 1, @ByDay= 'Saturday,Sunday', @IntradayFrequency = 'Minute', @IntradayInterval = 10, @ByTime = '1:20-6:00', @StartDate = null, @EndDate = null, @ScheduleNames = null
 select * from msdb.dbo.sysschedules where name like 'Schema z:%'
 exec z.usp_RemoveOrphanedSchedule
 ```
