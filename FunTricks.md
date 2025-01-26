@@ -1,3 +1,9 @@
+# Copy Table Schema
+
+Create a new table based on an existing table schema is quite often used especially when need to swap in/out a partition from/to a table. For instance, you create a table and load the data into this table, then partition switch it into an existing partitioned table or you create an empty table and swap out an existing partition to this table. This requires the table structure must be the same as the partitioned table you are operating on, regardless of partition swap out or in. Schema z provides procedure [z.usp_CopyTableSchema](References#zusp_copytableschema) to create an empty table based on another table. It can copy the columns, indexes, and defaults associated with the table.
+
+**Example 1:** 
+
 # Eliminate Your Blockers
 Picture this: you're ready to unleash your groundbreaking SQL code, only to find it blocked at every turn. Suddenly, you’re the "hero" of the office, staring intensely at [sys.dm_exec_requests]](https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-exec-sessions-transact-sql), identifying blocking sessions like a detective in a mystery novel, and manually [KILL](https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-transact-sql)ing them one by one. You look extremely professional, your keyboard clattering like a hacker in a blockbuster movie.
 
@@ -17,6 +23,25 @@ your crazy workload
 */
 ```
 No more frantic typing. No more "busy hero" moments. Just you, your SQL, and blockers learning to stay out of your way. Do you like it?
+
+# Remove Objects
+
+When removing an object in SQL Server, you can use following approaches:
+``` sql
+if object_id('obj1') is not null
+	drop table obj1;
+```
+or
+``` sql
+drop table if exists obj1;
+```
+In both examples, you need to know the type of the object being dropped. However, for certain object types, such as queues, `drop queue if exists` statement does not exists. 
+
+The procedure [z.usp_DropObject](References#zusp_dropobject) simplifies this by allowing you to drop any user-defined object listed in [sys.objects](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-objects-transact-sql). For example:
+``` sql
+exec z.usp_DropObject 'obj1'
+```
+
 
 # String Operations
 
