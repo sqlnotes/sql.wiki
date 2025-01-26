@@ -22,21 +22,21 @@ No more frantic typing. No more "busy hero" moments. Just you, your SQL, and blo
 
 Schema z introduces objects manipulating strings and simplifies your work.
 
-## [z.fn_LettersOnly](References#zfn_lettersonly)
+- [z.fn_LettersOnly](References#zfn_lettersonly)
 As its name, this function returns letters in the string
 ``` sql
 select z.fn_LettersOnly('Hello World 123')
 -- HelloWorld
 ```
 
-## [z.fn_NumbersOnly](References#zfn_numbersonly)
+- [z.fn_NumbersOnly](References#zfn_numbersonly)
 As its name, this function returns letters in the string
 ``` sql
 select z.fn_NumbersOnly('Hello World 123')
 -- 123
 ```
 
-## [z.fn_SplitString](References#zfn_splitstring)
+- [z.fn_SplitString](References#zfn_splitstring)
 
 This is an enhanced version of [string_split](https://learn.microsoft.com/en-us/sql/t-sql/functions/string-split-transact-sql). It allows multiple characters in the separator which is only one character supported in [string_split](https://learn.microsoft.com/en-us/sql/t-sql/functions/string-split-transact-sql). Recursive [CTE](https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql) is used Internally in this function, if the string contains over 100 separated values, [MaxRecursion](https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql) query option must be set to zero.
 ``` sql
@@ -47,7 +47,7 @@ option(MaxRecursion 0)
 ```
 ![Example Image fn_SplitString.png](./images/fn_SplitString.png)
 
-## [z.fn_SplitStringFixedLength](References#zfn_splitstringfixedlength)
+- [z.fn_SplitStringFixedLength](References#zfn_splitstringfixedlength)
 
 As its name, this function splits string by length. Recursive [CTE](https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql) is used Internally in this function, if the string contains over 100 fixed length values, [MaxRecursion](https://learn.microsoft.com/en-us/sql/t-sql/queries/with-common-table-expression-transact-sql) query option must be set to zero.
 
@@ -59,7 +59,7 @@ option(MaxRecursion 0)
 ```
 ![Example Image fn_SplitStringFixedLength.png](./images/fn_SplitStringFixedLength.png)
 
-## [z.fn_SecondsToTimeString](References#zfn_secondtotimestring)
+- [z.fn_SecondsToTimeString](References#zfn_secondtotimestring)
 
 This function converts number of seconds to clock-style format.
 ``` sql
@@ -67,6 +67,6 @@ select z.fn_SecondsToTimeString(98765)
 -- 1.03:26:05
 ```
 
-## [z.usp_PrintString](References#zusp_printstring)
+- [z.usp_PrintString](References#zusp_printstring)
 This procedures helps print a string.
 
