@@ -61,7 +61,7 @@ option(MaxRecursion 0)
 
 - [z.fn_SecondsToTimeString](References#zfn_secondtotimestring)
 
-This function converts number of seconds to clock-style format.
+This function converts number of seconds to clock-style format, `days.hh:mi:ss`.
 ``` sql
 select z.fn_SecondsToTimeString(98765)
 -- 1.03:26:05
