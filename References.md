@@ -359,6 +359,22 @@ None
 
 ***Return Data Type: nvarchar(100)*** Always returns constant 'z.fn_ResourceSQLScheduleOperation'
 
+## z.fn_SecondToTimeString
+This funciton converts number of seconds to clock format, `days.hh:mi:ss`.
+
+**Arguments**
+
+***@Seconds*** *varchar(max)*, specifies number of seconds.
+
+***Return Data Type: varchar(30)***
+
+``` sql
+select z.fn_SecondsToTimeString(1000000)
+/*
+11.13:46:40
+*/
+```
+
 ## z.fn_ShouldSkipTrigger
 
 This function determines whether a trigger should skip executing its logic in the current session. It is particularly useful for scenarios such as data migrations, where trigger execution might interfere with the migration process but disabling the trigger is not desired.
