@@ -1507,7 +1507,7 @@ This procedure enforces a standardized naming convention for database objects su
 [z.fn_GetExpectedName](#zfn_GetExpectedName), [z.DatabaseSchemas](#zDatabaseSchemas)
 
 ## z.usp_ForcePartitionRetentionPolicy
-This procedure enforce partition retention policies defined in the table [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention) by applying htem to the respective partition functions. It automates the management of partitions.
+This procedure enforce partition retention policies defined in the table [z.PartitionedTableDataRetention](#zPartitionedTableDataRetention) by applying them to the respective partition functions. It automates the management of partitions.
 
 **Arguments**
 
